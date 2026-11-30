@@ -33,9 +33,38 @@ const navItems = [
       { label: "교육", href: "service.html#education-service" },
     ],
   },
-  { key: "portfolio", label: "포트폴리오", href: "portfolio.html" },
-  { key: "profile", label: "프로필", href: "profile.html" },
-  { key: "equipment", label: "보유 장비", href: "equipment.html" },
+  {
+    key: "portfolio",
+    label: "포트폴리오",
+    href: "portfolio.html",
+    children: [
+      { label: "설치 & 운영", href: "portfolio.html#installation-operation" },
+      { label: "점검 & 컨설팅 & 시공", href: "portfolio.html#inspection-consulting-construction" },
+    ],
+  },
+  {
+    key: "profile",
+    label: "프로필",
+    href: "profile.html",
+    children: [
+      { label: "학력 & 경력", href: "profile.html#education-career" },
+      { label: "현장 경험", href: "profile.html#field-experience" },
+      { label: "종교 및 찬양", href: "profile.html#religion" },
+      { label: "기타", href: "profile.html#other" },
+    ],
+  },
+  {
+    key: "equipment",
+    label: "보유 장비",
+    href: "equipment.html",
+    children: [
+      { label: "믹서", href: "equipment.html#mixer-system" },
+      { label: "스피커", href: "equipment.html#speaker-system" },
+      { label: "마이크", href: "equipment.html#microphone-system" },
+      { label: "노래방", href: "equipment.html#karaoke-system" },
+      { label: "케이블 및 주변장비", href: "equipment.html#accessories" },
+    ],
+  },
   { key: "price", label: "가격", href: "price.html" },
   { key: "contact", label: "문의", href: "contact.html" },
 ];
