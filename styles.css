@@ -935,7 +935,7 @@ h2 {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin: 24px 0 0;
+  margin: 24px 0 0 20px;
 }
 
 .service-anchor-nav a {
@@ -1318,7 +1318,7 @@ h2 {
 }
 
 .profile-section {
-  padding: clamp(62px, 9vw, 112px) clamp(20px, 5vw, 72px);
+  padding: clamp(62px, 9vw, 72px) clamp(20px, 5vw, 72px);
   border-bottom: 1px solid var(--line);
 }
 
@@ -1387,12 +1387,12 @@ h2 {
 }
 
 .portfolio-section {
-  padding: clamp(62px, 9vw, 112px) clamp(20px, 5vw, 72px);
+  padding: clamp(62px, 9vw, 72px) clamp(20px, 5vw, 72px);
   border-bottom: 1px solid var(--line);
 }
 
 .service-page .solutions-section {
-  padding: clamp(62px, 9vw, 112px) clamp(20px, 5vw, 72px);
+  padding: clamp(62px, 9vw, 72px) clamp(20px, 5vw, 72px);
 }
 
 .service-page .solutions-heading {
@@ -1440,6 +1440,10 @@ h2 {
   align-items: center;
   padding: 30px 0;
   border-bottom: 1px solid var(--line);
+}
+
+.profile-page .record-item > :not(.record-photos) {
+  grid-column: 2;
 }
 
 .record-info {
@@ -1734,7 +1738,7 @@ main .record-subphoto img {
 }
 
 .equipment-section {
-  padding: clamp(62px, 9vw, 112px) clamp(20px, 5vw, 72px);
+  padding: clamp(62px, 9vw, 72px) clamp(20px, 5vw, 72px);
   border-bottom: 1px solid var(--line);
 }
 
@@ -2955,6 +2959,10 @@ body {
     grid-template-columns: 1fr;
     align-items: start;
   }
+
+  .profile-page .record-item > :not(.record-photos) {
+    grid-column: 1;
+  }
 }
 
 /* iPhone 16 Pro Max footer/action layout. */
@@ -3159,7 +3167,7 @@ body {
 }
 
 .price-section {
-  padding: 104px clamp(20px, 4vw, 56px);
+  padding: clamp(62px, 9vw, 72px) clamp(20px, 5vw, 72px);
 }
 
 .price-section-heading {

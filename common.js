@@ -361,7 +361,26 @@ function setupMobileNavigation() {
 function setupImagePreview() {
   if (window.imagePreviewReady) return;
 
-  document.querySelectorAll(".record-photo-main").forEach((trigger) => {
+  function getPreviewTitle(trigger, image) {
+    const ownTitle = trigger.dataset.previewTitle || image?.getAttribute("alt") || "";
+    if (ownTitle) return ownTitle;
+
+    const mainImage = trigger.closest(".record-item")?.querySelector(".record-photo-main img");
+    if (mainImage?.getAttribute("alt")) return mainImage.getAttribute("alt");
+
+    const equipmentRow = trigger.closest(".equipment-row");
+    if (equipmentRow) {
+      return Array.from(equipmentRow.querySelectorAll("span"))
+        .slice(0, 2)
+        .map((item) => item.textContent.trim())
+        .filter(Boolean)
+        .join(" ");
+    }
+
+    return "이미지";
+  }
+
+  document.querySelectorAll(".record-photo-main, .record-subphoto, .equipment-photo").forEach((trigger) => {
     const image = trigger.querySelector("img");
     if (!image) return;
 
@@ -369,10 +388,12 @@ function setupImagePreview() {
     trigger.dataset.previewTitle = trigger.dataset.previewTitle || image.getAttribute("alt") || "";
     trigger.setAttribute("role", "button");
     trigger.setAttribute("tabindex", "0");
-    trigger.setAttribute("aria-label", `${trigger.dataset.previewTitle || "이미지"} 크게 보기`);
+    trigger.setAttribute("aria-label", `${getPreviewTitle(trigger, image)} 크게 보기`);
   });
 
-  const previewTriggers = document.querySelectorAll("[data-preview-src]");
+  const previewTriggers = document.querySelectorAll(
+    ".record-photo-main, .record-subphoto, .equipment-photo, [data-preview-src]"
+  );
   if (!previewTriggers.length) return;
 
   window.imagePreviewReady = true;
@@ -399,13 +420,14 @@ function setupImagePreview() {
     if (Date.now() < suppressPreviewUntil) return;
 
     const image = trigger.querySelector("img");
-    const src = trigger.dataset.previewSrc || image?.src;
+    const src = trigger.dataset.previewSrc || image?.getAttribute("src");
     if (!src) return;
 
     locked = lock;
     previewImage.src = src;
-    previewImage.alt = trigger.dataset.previewTitle || image?.alt || "미리보기 이미지";
-    previewTitle.textContent = trigger.dataset.previewTitle || image?.alt || "";
+    const title = getPreviewTitle(trigger, image);
+    previewImage.alt = title;
+    previewTitle.textContent = title;
     previewLayer.hidden = false;
     previewLayer.dataset.locked = String(locked);
   }
@@ -497,6 +519,11 @@ function setupScrollReveal() {
     target.classList.add("scroll-reveal");
     target.style.setProperty("--reveal-delay", `${Math.min(index % 6, 5) * 42}ms`);
   });
+
+  if (document.body.dataset.page === "portfolio") {
+    revealTargets.forEach((target) => target.classList.add("is-visible"));
+    return;
+  }
 
   ["#event-sound .price-card", "#education .price-card"].forEach((selector) => {
     const targets = Array.from(document.querySelectorAll(selector));
