@@ -42,9 +42,11 @@
       <nav class="service-anchor-nav equipment-tab-nav" aria-label="보유장비 분류" role="tablist">
         <a href="#mixer-system" data-service-tab="mixer-system" role="tab" aria-selected="true">Mixer 믹서</a>
         <a href="#speaker-system" data-service-tab="speaker-system" role="tab" aria-selected="false">Speaker 스피커</a>
+        <a href="#monitor-system" data-service-tab="monitor-system" role="tab" aria-selected="false">Monitor 모니터</a>
         <a href="#microphone-system" data-service-tab="microphone-system" role="tab" aria-selected="false">Microphone 마이크</a>
         <a href="#karaoke-system" data-service-tab="karaoke-system" role="tab" aria-selected="false">Karaoke 노래방</a>
-        <a href="#accessories" data-service-tab="accessories" role="tab" aria-selected="false">Accessories 케이블 및 주변장비</a>
+        <a href="#accessories" data-service-tab="accessories" role="tab" aria-selected="false">Accessories 주변장비</a>
+        <a href="#cables" data-service-tab="cables" role="tab" aria-selected="false">Cables 케이블</a>
       </nav>
 
       <div id="mixer-system" data-service-panel="mixer-system">
@@ -123,10 +125,10 @@
           </div>
           <article class="equipment-row">
             <button class="equipment-photo" type="button">
-              <img src="assets/images/equipment/JBL_PRXONE.png" alt="" onerror="this.remove()" />
+              <img class="speaker-padded" src="assets/images/equipment/JBL_PRXONE.png" alt="" onerror="this.remove()" />
             </button>
             <span>JBL</span>
-            <span>PRX915</span>
+            <span>PRXONE</span>
             <span>메인 출력</span>
             <span>12" 우퍼 & 2.5"x12 드라이버 액티브 컬럼 스피커, 2000W</span>
             <strong>2대</strong>
@@ -134,7 +136,7 @@
 
           <article class="equipment-row">
             <button class="equipment-photo" type="button">
-              <img src="assets/images/equipment/JBL_PRX915.png" alt="" onerror="this.remove()" />
+              <img class="speaker-padded" src="assets/images/equipment/JBL_PRX915.png" alt="" onerror="this.remove()" />
             </button>
             <span>JBL</span>
             <span>PRX915</span>
@@ -150,15 +152,44 @@
             <span>15" 또는 18" 서브우퍼, 저역 보강용</span>
             <strong>1대</strong>
           </article> -->
+        </div>
+      </section>
+      </div>
+
+      <div id="monitor-system" data-service-panel="monitor-system" hidden>
+      <section class="equipment-section" aria-labelledby="monitor-system-title">
+        <div class="profile-section-heading">
+          <p class="eyebrow" id="monitor-system-title">Monitor 모니터</p>
+        </div>
+        <div class="equipment-table" aria-label="모니터 보유 리스트">
+          <div class="equipment-row equipment-head">
+            <span>사진</span>
+            <span>브랜드</span>
+            <span>모델</span>
+            <span>용도</span>
+            <span>스펙</span>
+            <span>수량</span>
+          </div>
           <article class="equipment-row">
             <button class="equipment-photo" type="button">
-              <img src="assets/images/equipment/JBL_EON712.png" alt="" onerror="this.remove()" />
+              <img class="speaker-padded speaker-eon712" src="assets/images/equipment/JBL_EON712.png" alt="" onerror="this.remove()" />
             </button>
             <span>JBL</span>
             <span>EON712</span>
             <span>모니터 출력</span>
             <span>12" 액티브 스피커, 1300W</span>
             <strong>2대</strong>
+          </article>
+
+          <article class="equipment-row">
+            <button class="equipment-photo" type="button">
+              <img src="assets/images/equipment/Behringer_P2.png" alt="" onerror="this.remove()" />
+            </button>
+            <span>Behringer</span>
+            <span>P2</span>
+            <span>퍼스널 인이어 모니터 앰프</span>
+            <span>2×100mW, 16Ω / 모노, 스테레오 전환, 유선</span>
+            <strong>7대</strong>
           </article>
         </div>
       </section>
@@ -326,15 +357,14 @@
       <div id="accessories" data-service-panel="accessories" hidden>
       <section class="equipment-section" aria-labelledby="accessory-title">
         <div class="profile-section-heading">
-          <p class="eyebrow">Cables & Accessories 케이블 및 주변장비</p>
-          <!-- <h2 id="accessory-title">케이블 및 주변장비</h2> -->
+          <p id="accessory-title" class="eyebrow">Accessories 주변장비</p>
         </div>
-        <div class="equipment-table" aria-label="케이블 및 주변장비 보유 리스트">
+        <div class="equipment-table" aria-label="주변장비 보유 리스트">
           <div class="equipment-row equipment-head">
             <span>사진</span>
             <span>브랜드</span>
             <span>모델</span>
-						<span>도</span>
+						<span>용도</span>
             <span>스펙</span>
             <span>수량</span>
           </div>
@@ -382,7 +412,24 @@
 						<span>케이블 테스터</span>
             <strong>1개</strong>
           </article>
+        </div>
+      </section>
+      </div>
 
+      <div id="cables" data-service-panel="cables" hidden>
+      <section class="equipment-section" aria-labelledby="cables-title">
+        <div class="profile-section-heading">
+          <p class="eyebrow" id="cables-title">Cables 케이블</p>
+        </div>
+        <div class="equipment-table" aria-label="케이블 보유 리스트">
+          <div class="equipment-row equipment-head">
+            <span>사진</span>
+            <span>브랜드</span>
+            <span>모델</span>
+            <span>용도</span>
+            <span>스펙</span>
+            <span>수량</span>
+          </div>
           <article class="equipment-row">
             <button class="equipment-photo" type="button">
               <img src="assets/images/equipment/behringer_PMC-1000.png" alt="" onerror="this.remove()" />

@@ -60,9 +60,11 @@ const navItems = [
     children: [
       { label: "믹서", href: "equipment.html#mixer-system" },
       { label: "스피커", href: "equipment.html#speaker-system" },
+      { label: "모니터", href: "equipment.html#monitor-system" },
       { label: "마이크", href: "equipment.html#microphone-system" },
       { label: "노래방", href: "equipment.html#karaoke-system" },
-      { label: "케이블 및 주변장비", href: "equipment.html#accessories" },
+      { label: "주변장비", href: "equipment.html#accessories" },
+      { label: "케이블", href: "equipment.html#cables" },
     ],
   },
   { key: "price", label: "가격", href: "price.html" },

@@ -1771,6 +1771,7 @@ main .record-subphoto img {
 }
 
 .equipment-photo {
+  position: relative;
   display: grid;
   place-items: center;
   width: 100%;
@@ -1787,10 +1788,25 @@ main .record-subphoto img {
 }
 
 .equipment-photo img {
+  position: absolute;
+  inset: 9px;
   width: calc(100% - 18px);
   height: calc(100% - 18px);
   object-fit: contain;
   transition: transform 0.2s ease;
+}
+
+/* Fit the speaker within the frame, accounting for transparent PNG margins. */
+.equipment-photo img.speaker-padded {
+  inset: auto;
+  width: auto;
+  max-width: none;
+  height: 113%;
+  place-self: center;
+}
+
+.equipment-photo img.speaker-eon712 {
+  translate: 0 -3.5%;
 }
 
 .equipment-photo:hover img,
