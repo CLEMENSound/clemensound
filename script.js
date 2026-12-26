@@ -73,19 +73,38 @@ function setupServiceTabs() {
 
   if (!tabLinks.length || !panels.length) return;
 
+  const eventTabs = Array.from(document.querySelectorAll("[data-event-tab]"));
+  const records = document.querySelectorAll("[data-event-type]");
   const panelIds = new Set(panels.map((panel) => panel.id));
 
   const activateTab = (targetId, updateHash = true) => {
-    if (!panelIds.has(targetId)) return;
+    if (eventTabs.length && targetId === "inspection-consulting-construction") {
+      targetId = "inspection-consulting";
+    }
+    const eventTab = eventTabs.find((tab) => tab.hash.slice(1) === targetId);
+    const panelId = eventTab ? "installation-operation" : targetId;
+    if (!panelIds.has(panelId)) return;
+
+    if (eventTab) {
+      const type = eventTab.dataset.eventTab;
+      eventTabs.forEach((tab) => {
+        tab.setAttribute("aria-selected", String(tab === eventTab));
+        tab.tabIndex = tab === eventTab ? 0 : -1;
+      });
+      records.forEach((record) => {
+        record.hidden = type !== "all" && record.dataset.eventType !== type;
+      });
+      document.getElementById("event-records").setAttribute("aria-label", eventTab.textContent);
+    }
 
     tabLinks.forEach((tab) => {
-      const isActive = tab.dataset.serviceTab === targetId;
+      const isActive = tab.dataset.serviceTab === panelId;
       tab.setAttribute("aria-selected", String(isActive));
       tab.classList.toggle("is-active", isActive);
     });
 
     panels.forEach((panel) => {
-      const isActive = panel.dataset.servicePanel === targetId;
+      const isActive = panel.dataset.servicePanel === panelId;
       panel.hidden = !isActive;
 
       if (isActive) {
@@ -100,30 +119,30 @@ function setupServiceTabs() {
     }
   };
 
-  tabLinks.forEach((tab, index) => {
-    tab.addEventListener("click", (event) => {
-      event.preventDefault();
-      activateTab(tab.dataset.serviceTab);
+  function bindTabs(links) {
+    links.forEach((tab, index) => {
+      tab.addEventListener("click", (event) => {
+        event.preventDefault();
+        activateTab(tab.dataset.serviceTab || tab.hash.slice(1));
+      });
+
+      tab.addEventListener("keydown", (event) => {
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        const direction = event.key === "ArrowRight" ? 1 : -1;
+        const next = links[(index + direction + links.length) % links.length];
+        next.focus();
+        activateTab(next.dataset.serviceTab || next.hash.slice(1));
+      });
     });
+  }
 
-    tab.addEventListener("keydown", (event) => {
-      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-      event.preventDefault();
-
-      const direction = event.key === "ArrowRight" ? 1 : -1;
-      const nextIndex = (index + direction + tabLinks.length) % tabLinks.length;
-      tabLinks[nextIndex].focus();
-      activateTab(tabLinks[nextIndex].dataset.serviceTab);
-    });
-  });
-
-  const initialId = window.location.hash.slice(1);
-  activateTab(panelIds.has(initialId) ? initialId : tabLinks[0].dataset.serviceTab, false);
-
-  window.addEventListener("hashchange", () => {
-    const targetId = window.location.hash.slice(1);
-    if (panelIds.has(targetId)) activateTab(targetId, false);
-  });
+  bindTabs(tabLinks);
+  bindTabs(eventTabs);
+  activateTab(tabLinks[0].dataset.serviceTab, false);
+  const syncHash = () => activateTab(window.location.hash.slice(1), false);
+  syncHash();
+  window.addEventListener("hashchange", syncHash);
 }
 
 setupServiceTabs();

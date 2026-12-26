@@ -1415,6 +1415,18 @@ h2 {
   background: var(--panel);
 }
 
+.portfolio-event-tabs {
+  margin: 20px 0 0;
+}
+
+.portfolio-event-tabs a {
+  padding: 8px 12px;
+}
+
+.record-item[data-event-type][hidden] {
+  display: none;
+}
+
 .record-list {
   display: grid;
   border-top: 1px solid var(--line);

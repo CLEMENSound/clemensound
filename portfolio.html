@@ -42,18 +42,28 @@
         <a href="#installation-operation" data-service-tab="installation-operation" role="tab" aria-selected="true">
           Installation 설치 &amp; Operation 운영
         </a>
-        <a href="#inspection-consulting-construction" data-service-tab="inspection-consulting-construction" role="tab" aria-selected="false">
-          Inspection 점검 &amp; Consulting 컨설팅 &amp; Construction 시공
+        <a href="#inspection-consulting" data-service-tab="inspection-consulting" role="tab" aria-selected="false">
+          Inspection 점검 &amp; Consulting 컨설팅
+        </a>
+        <a href="#construction" data-service-tab="construction" role="tab" aria-selected="false">
+          Sales 판매 &amp; Construction 시공
         </a>
       </nav>
       <section id="installation-operation" class="portfolio-section" data-service-panel="installation-operation" aria-labelledby="setup-operation-title">
         <div class="profile-section-heading">
-          <p class="eyebrow">Installation 설치 & Operation 운영</p>
-          <!-- <h2 id="setup-operation-title"></h2> -->
+          <p class="eyebrow" id="setup-operation-title">Installation 설치 &amp; Operation 운영</p>
+          <nav class="service-anchor-nav portfolio-event-tabs" role="tablist" aria-label="설치 및 운영 행사 유형">
+            <a href="#installation-operation" role="tab" data-event-tab="all" aria-selected="true" aria-controls="event-records">전체</a>
+            <a href="#installation-operation-mass" role="tab" data-event-tab="mass" aria-selected="false" aria-controls="event-records">미사</a>
+            <a href="#installation-operation-concert" role="tab" data-event-tab="concert" aria-selected="false" aria-controls="event-records">공연·음악회</a>
+            <a href="#installation-operation-theatre" role="tab" data-event-tab="theatre" aria-selected="false" aria-controls="event-records">연극·뮤지컬</a>
+            <a href="#installation-operation-wedding" role="tab" data-event-tab="wedding" aria-selected="false" aria-controls="event-records">결혼식</a>
+            <a href="#installation-operation-corporate" role="tab" data-event-tab="corporate" aria-selected="false" aria-controls="event-records">기업행사</a>
+          </nav>
         </div>
-        <div class="record-list record-list-setup-operation">
+        <div id="event-records" class="record-list record-list-setup-operation" role="tabpanel">
 
-					<article class="record-item">
+					<article class="record-item" data-event-type="corporate">
             <div class="record-photos">
               <div class="record-photo record-photo-main">
                 <img src="assets/images/portfolio/261124_Fn.JPG" alt="261124 제18회 국제회계포럼">
@@ -72,7 +82,7 @@
             </div>
           </article>
 
-					<article class="record-item">
+					<article class="record-item" data-event-type="corporate">
             <div class="record-photos">
               <div class="record-photo record-photo-main">
                 <img src="assets/images/portfolio/261112_Inno.JPEG" alt="261112 pct 이노베이션 익스체인지 코리아">
@@ -91,7 +101,7 @@
             </div>
           </article>
 
-					<article class="record-item">
+					<article class="record-item" data-event-type="corporate">
             <div class="record-photos">
               <div class="record-photo record-photo-main">
                 <img src="assets/images/portfolio/261110_Asean.JPG" alt="261110 제4회 한ㆍASEANㆍCIS 경쟁당국 협의회 ">
@@ -116,7 +126,7 @@
             </div>
           </article>
 
-					<article class="record-item">
+					<article class="record-item" data-event-type="corporate">
             <div class="record-photos">
               <div class="record-photo record-photo-main">
                 <img src="assets/images/portfolio/261104_Smiling.JPG" alt="261104~05 스마일링 스타즈 아시아 26 행사 & 파티">
@@ -147,7 +157,7 @@
             </div>
           </article>
 
-					<article class="record-item">
+					<article class="record-item" data-event-type="concert">
             <div class="record-photos">
               <div class="record-photo record-photo-main">
                 <img src="assets/images/portfolio/261031_Dongbaek.JPG" alt="261031 용인 동백 성마리아 성당 아미꾸스 성가대 음악회" />
@@ -172,7 +182,7 @@
             </div>
           </article>
 
-					<article class="record-item">
+					<article class="record-item" data-event-type="mass">
             <div class="record-photos">
               <div class="record-photo record-photo-main">
                 <img src="assets/images/portfolio/261016_Onong.JPG" alt="261016 여주 이천 지구 순교자 현양 대회" />
@@ -203,7 +213,7 @@
             </div>
           </article>
 
-					<article class="record-item">
+					<article class="record-item" data-event-type="theatre">
             <div class="record-photos">
               <div class="record-photo record-photo-main">
                 <img src="assets/images/portfolio/261015_6pm.JPEG" alt="261015 뮤지컬 6시 퇴근 서울 특별 공연" />
@@ -225,7 +235,7 @@
             </div>
           </article>
 					
-					<article class="record-item">
+					<article class="record-item" data-event-type="corporate">
             <div class="record-photos">
               <div class="record-photo record-photo-main">
                 <img src="assets/images/portfolio/261014_stand.JPEG" alt="2026 세계 표준의 날 기념식" />
@@ -244,7 +254,7 @@
             </div>
           </article>
 
-					<article class="record-item">
+					<article class="record-item" data-event-type="concert">
             <div class="record-photos">
               <div class="record-photo record-photo-main">
                 <img src="assets/images/portfolio/261010_drumtech.JPEG" alt="드러머 마늘 드럼 테크니션" />
@@ -266,7 +276,7 @@
             </div>
           </article>
 
-					<article class="record-item">
+					<article class="record-item" data-event-type="concert">
             <div class="record-photos">
               <div class="record-photo record-photo-main">
                 <img src="assets/images/portfolio/261009_castu.JPEG" alt="261009 말씀과 찬양 가톨릭 콘서트" />
@@ -291,7 +301,7 @@
             </div>
           </article>
 
-					<article class="record-item">
+					<article class="record-item" data-event-type="corporate">
             <div class="record-photos">
               <div class="record-photo record-photo-main">
                 <img src="assets/images/portfolio/260929_upbit.JPEG" alt="KBW2026 with upbit" />
@@ -319,7 +329,7 @@
             </div>
           </article>
 
-					<article class="record-item">
+					<article class="record-item" data-event-type="corporate">
             <div class="record-photos">
               <div class="record-photo record-photo-main">
                 <img src="assets/images/portfolio/260909_KoCon.JPEG" alt="260909 코리아 컨퍼런스" />
@@ -347,7 +357,7 @@
             </div>
           </article>
 
-					<article class="record-item">
+					<article class="record-item" data-event-type="theatre">
             <div class="record-photos">
               <div class="record-photo record-photo-main">
                 <img src="assets/images/portfolio/260905_logos.JPEG" alt="260905 인덕원 성당 순교자의 달 특별 공연" />
@@ -375,7 +385,7 @@
             </div>
           </article>
 
-					<article class="record-item">
+					<article class="record-item" data-event-type="theatre">
             <div class="record-photos">
               <div class="record-photo record-photo-main">
                 <img src="assets/images/portfolio/260829_6pm.JPEG" alt="260829 뮤지컬 6시 퇴근 천안 공연" />
@@ -403,7 +413,7 @@
             </div>
           </article>
 
-					<article class="record-item">
+					<article class="record-item" data-event-type="concert">
             <div class="record-photos">
               <div class="record-photo record-photo-main">
                 <img src="assets/images/portfolio/260824_camu.JPEG" alt="260824 운정 성당 WYD 십자가와 성모 성화 환영 예식" />
@@ -428,7 +438,7 @@
             </div>
           </article>
 
-					<article class="record-item">
+					<article class="record-item" data-event-type="wedding">
             <div class="record-photos">
               <div class="record-photo record-photo-main">
                 <img src="assets/images/portfolio/260530_wedding.jpg" alt="260530 수리산성지 야외결혼식" />
@@ -447,7 +457,7 @@
             </div>
           </article>
 
-					<article class="record-item">
+					<article class="record-item" data-event-type="theatre">
             <div class="record-photos">
               <div class="record-photo record-photo-main">
                 <img src="assets/images/portfolio/260321_logos.jpg" alt="260321 평촌 성당 사순특강" />
@@ -466,7 +476,7 @@
             </div>
           </article>
 
-					<article class="record-item">
+					<article class="record-item" data-event-type="concert">
             <div class="record-photos">
               <div class="record-photo record-photo-main">
                 <img src="assets/images/portfolio/230205_ansanmaria.jpg" alt="230205 안산 성마리아 성당 나, 너 우리 예술제" />
@@ -488,70 +498,11 @@
         </div>
       </section>
 
-
-<!--Inspection 점검 & Consulting 컨설팅 & Construction 시공 -->
-      <section id="inspection-consulting-construction" class="portfolio-section" data-service-panel="inspection-consulting-construction" aria-labelledby="inspection-title" hidden>
+      <section id="inspection-consulting" class="portfolio-section" data-service-panel="inspection-consulting" aria-labelledby="inspection-title" hidden>
         <div class="profile-section-heading">
-          <p class="eyebrow">Inspection 점검 & Consulting 컨설팅 & Construction 시공</p>
-          <!-- <h2 id="inspection-title"></h2> -->
+          <p class="eyebrow" id="inspection-title">Inspection 점검 &amp; Consulting 컨설팅</p>
         </div>
         <div class="record-list record-list-inspection">
-
-          <article class="record-item">
-            <div class="record-photos">
-              <div class="record-photo record-photo-main">
-                <img src="assets/images/portfolio/261026_Sabuk.JPG" alt="261026 사북 성당 음향 시공" />
-              </div>
-              <div class="record-subphotos" aria-label="설치 음향 점검 서브 사진">
-								<button class="record-subphoto" type="button">
-                  <img src="assets/images/portfolio/261026_Sabuk1.JPG" />
-                </button>
-								<button class="record-subphoto" type="button">
-                  <img src="assets/images/portfolio/261026_Sabuk2.JPG" />
-                </button>
-								<button class="record-subphoto" type="button">
-                  <img src="assets/images/portfolio/261026_Sabuk3.JPG" />
-                </button>
-								<button class="record-subphoto" type="button">
-                  <img src="assets/images/portfolio/261026_Sabuk4.JPG" />
-                </button>
-							</div>
-            </div>
-            <div class="record-info">
-              <h3>컨설팅 & 시공</h3>
-              <p class="record-work">메인/서브/유아실 스피커, 유무선마이크, 전원분배기, DSP, 앰프 시공</p>
-              <p class="record-location">원주교구 정선 사북 성당</p>
-              <p class="record-period">261026</p>
-            </div>
-          </article>
-
-
-
-          <article class="record-item">
-            <div class="record-photos">
-              <div class="record-photo record-photo-main">
-                <img src="assets/images/portfolio/260903_asmaria.JPEG" alt="260903 안산 성마리아 성당 모니터 설치" />
-              </div>
-              <div class="record-subphotos" aria-label="설치 음향 점검 서브 사진">
-								<button class="record-subphoto" type="button">
-                  <img src="assets/images/portfolio/260903_asmaria1.JPG" />
-                </button>
-								<button class="record-subphoto" type="button">
-                  <img src="assets/images/portfolio/260903_asmaria2.JPG" />
-                </button>
-								<button class="record-subphoto" type="button">
-                  <img src="assets/images/portfolio/260903_asmaria3.JPG" />
-                </button>
-							</div>
-            </div>
-            <div class="record-info">
-              <h3>시공</h3>
-              <p class="record-work">모니터 설치 (with 니트컴퍼니)</p>
-              <p class="record-location">수원교구 안산 성마리아 성당</p>
-              <p class="record-period">260903</p>
-            </div>
-          </article>
-
           <article class="record-item">
             <div class="record-photos">
               <div class="record-photo record-photo-main">
@@ -598,7 +549,66 @@
               <p class="record-period">240301</p>
             </div>
           </article>
+        </div>
+      </section>
 
+      <section id="construction" class="portfolio-section" data-service-panel="construction" aria-labelledby="construction-title" hidden>
+        <div class="profile-section-heading">
+          <p class="eyebrow" id="construction-title">Sales 판매 &amp; Construction 시공</p>
+        </div>
+        <div class="record-list record-list-construction">
+          <article class="record-item">
+            <div class="record-photos">
+              <div class="record-photo record-photo-main">
+                <img src="assets/images/portfolio/261026_Sabuk.JPG" alt="261026 사북 성당 음향 시공" />
+              </div>
+              <div class="record-subphotos" aria-label="설치 음향 점검 서브 사진">
+								<button class="record-subphoto" type="button">
+                  <img src="assets/images/portfolio/261026_Sabuk1.JPG" />
+                </button>
+								<button class="record-subphoto" type="button">
+                  <img src="assets/images/portfolio/261026_Sabuk2.JPG" />
+                </button>
+								<button class="record-subphoto" type="button">
+                  <img src="assets/images/portfolio/261026_Sabuk3.JPG" />
+                </button>
+								<button class="record-subphoto" type="button">
+                  <img src="assets/images/portfolio/261026_Sabuk4.JPG" />
+                </button>
+							</div>
+            </div>
+            <div class="record-info">
+              <h3>컨설팅 & 시공</h3>
+              <p class="record-work">메인/서브/유아실 스피커, 유무선마이크, 전원분배기, DSP, 파워앰프 판매 및 시공</p>
+              <p class="record-location">원주교구 정선 사북 성당</p>
+              <p class="record-period">261026</p>
+            </div>
+          </article>
+
+          <article class="record-item">
+            <div class="record-photos">
+              <div class="record-photo record-photo-main">
+                <img src="assets/images/portfolio/260903_asmaria.JPEG" alt="260903 안산 성마리아 성당 모니터 설치" />
+              </div>
+              <div class="record-subphotos" aria-label="설치 음향 점검 서브 사진">
+								<button class="record-subphoto" type="button">
+                  <img src="assets/images/portfolio/260903_asmaria1.JPG" />
+                </button>
+								<button class="record-subphoto" type="button">
+                  <img src="assets/images/portfolio/260903_asmaria2.JPG" />
+                </button>
+								<button class="record-subphoto" type="button">
+                  <img src="assets/images/portfolio/260903_asmaria3.JPG" />
+                </button>
+							</div>
+            </div>
+            <div class="record-info">
+              <h3>시공</h3>
+              <p class="record-work">모니터 설치 (with 니트컴퍼니)</p>
+              <p class="record-location">수원교구 안산 성마리아 성당</p>
+              <p class="record-period">260903</p>
+            </div>
+          </article>
         </div>
       </section>
     </main>
