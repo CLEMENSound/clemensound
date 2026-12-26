@@ -30,6 +30,7 @@ const navItems = [
     children: [
       { label: "설치 & 운영", href: "service.html#installation-operation" },
       { label: "점검 & 컨설팅", href: "service.html#inspection-consulting" },
+      { label: "판매 & 시공", href: "service.html#sales-construction" },
       { label: "교육", href: "service.html#education-service" },
     ],
   },
@@ -40,7 +41,7 @@ const navItems = [
     children: [
       { label: "설치 & 운영", href: "portfolio.html#installation-operation" },
       { label: "점검 & 컨설팅", href: "portfolio.html#inspection-consulting" },
-      { label: "Sales & Construction 판매 및 시공", href: "portfolio.html#construction" },
+      { label: "판매 & 시공", href: "portfolio.html#construction" },
     ],
   },
   {
