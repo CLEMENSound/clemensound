@@ -2,8 +2,8 @@
 // name은 서비스명, price는 부가세 제외 시작가입니다. 상담형은 price 대신 onRequest를 씁니다.
 // assets/images/estimate 폴더에 사진을 넣고 서비스별 photos에 순서대로 등록하세요.
 // photos: [
-//   { photo: "stage.jpg", alt: "무대 전체 모습" },
-//   { photo: "mixer.jpg", alt: "믹서와 음향 운영석" },
+//   { photo: "stage.webp", alt: "무대 전체 모습" },
+//   { photo: "mixer.webp", alt: "믹서와 음향 운영석" },
 // ],
 // 사진이 없으면 photos: []로 두세요. 첫 사진이 대표 사진입니다.
 // description은 소개, equipment는 제공 항목과 수량, tags는 추천 행사, note는 안내 문구입니다.
@@ -55,9 +55,9 @@ window.estimateConfig = {
       crew: { main: 1, rf: 0, assistant: 0 },
       requestType: "음향 시스템 설치",
       photos: [
-        { photo: "../estimate/behringer_XR18.png", alt: "디지털 믹서" },
-        { photo: "../estimate/JBL_PRX915+stand.png", alt: "메인 스피커" },
-        { photo: "../estimate/WATTS_MV4D.png", alt: "무선 마이크" },
+        { photo: "../estimate/behringer_XR18.webp", alt: "디지털 믹서" },
+        { photo: "../estimate/JBL_PRX915+stand.webp", alt: "메인 스피커" },
+        { photo: "../estimate/WATTS_MV4D.webp", alt: "무선 마이크" },
 			],
       description: "음성 전달과 배경음악을 중심으로 진행되는 소규모 행사에 적합한 실속형 음향 패키지입니다.",
       heading: "기본 구성",
@@ -79,11 +79,11 @@ window.estimateConfig = {
       crew: { main: 1, rf: 1, assistant: 0 },
       requestType: "음향 시스템 설치",
       photos: [
-				{ photo: "../estimate/behringer_WING-COMPACT.png", alt: "디지털 믹서" },
-				{ photo: "../estimate/behringer_SD16.png", alt: "스테이지 박스" },
-        { photo: "../estimate/JBL_PRXONE.png", alt: "메인 스피커" },
-        { photo: "../estimate/sennheiser_ew100g3_s.png", alt: "무선 마이크" },
-        { photo: "../estimate/JBL_EON712.png", alt: "무대 모니터" },
+				{ photo: "../estimate/behringer_WING-COMPACT.webp", alt: "디지털 믹서" },
+				{ photo: "../estimate/behringer_SD16.webp", alt: "스테이지 박스" },
+        { photo: "../estimate/JBL_PRXONE.webp", alt: "메인 스피커" },
+        { photo: "../estimate/sennheiser_ew100g3_s.webp", alt: "무선 마이크" },
+        { photo: "../estimate/JBL_EON712.webp", alt: "무대 모니터" },
 			],
       description: "다양한 진행 순서와 출연자, 음원 재생 및 무대 모니터링이 필요한 행사와 공연을 위한 전문 음향 패키지입니다.",
       heading: "기본 구성",
@@ -108,12 +108,12 @@ window.estimateConfig = {
       crew: { main: 1, rf: 1, assistant: 1 },
       requestType: "음향 시스템 설치",
       photos: [
-				{ photo: "../estimate/behringer_WING-COMPACT.png", alt: "디지털 믹서" },
-				{ photo: "../estimate/behringer_SD16.png", alt: "스테이지 박스" },
-        { photo: "../estimate/JBL_PRX915+918XLF.png", alt: "메인 스피커+서브 우퍼" },
-        { photo: "../estimate/sennheiser_ew100g3_s.png", alt: "무선 마이크" },
-        { photo: "../estimate/JBL_EON712.png", alt: "무대 모니터" },
-        { photo: "../estimate/behringer_P2.png", alt: "인이어 모니터" },				
+				{ photo: "../estimate/behringer_WING-COMPACT.webp", alt: "디지털 믹서" },
+				{ photo: "../estimate/behringer_SD16.webp", alt: "스테이지 박스" },
+        { photo: "../estimate/JBL_PRX915+918XLF.webp", alt: "메인 스피커+서브 우퍼" },
+        { photo: "../estimate/sennheiser_ew100g3_s.webp", alt: "무선 마이크" },
+        { photo: "../estimate/JBL_EON712.webp", alt: "무대 모니터" },
+        { photo: "../estimate/behringer_P2.webp", alt: "인이어 모니터" },
 
 			],
       description: "보컬과 악기, 무대 모니터링, 잦은 무대 전환 등 전문적인 라이브 믹싱이 필요한 음악 공연을 위한 맞춤형 음향 패키지입니다.",
@@ -160,7 +160,7 @@ window.estimateConfig = {
       crew: { main: 1, rf: 0, assistant: 0 },
       requestType: "교육 및 세미나",
       photos: [
-        { photo: "Sound Training.png", alt: "교육 현장 AI 이미지" },
+        { photo: "Sound Training.webp", alt: "교육 현장 AI 이미지" },
       ],
       description: "기초 음향 이론부터 실제 장비 운용까지 현장에서 바로 활용할 수 있는 실습 중심의 교육을 제공합니다.",
       heading: "교육 구성",
@@ -178,7 +178,7 @@ window.estimateConfig = {
       onRequest: "맞춤 견적",
       requestType: "음향 시스템 설치",
       photos: [
-        { photo: "Sound Installation.png", alt: "설치 전후 비교 AI 이미지" },
+        { photo: "Sound Installation.webp", alt: "설치 전후 비교 AI 이미지" },
       ],
       description: "공간의 특성과 사용 목적을 분석하여 효율적이고 안정적인 음향 시스템을 구축합니다.",
       heading: "서비스 구성",

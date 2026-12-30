@@ -10,8 +10,8 @@ const kakaoSdkScript = {
 };
 const instagramUrl = "https://www.instagram.com/clemensound";
 const daangnBusinessUrl = "https://www.daangn.com/kr/local-profile/vc8u3mpbromg";
-const faviconHref = "assets/logo_bg_icons/favicon_BK_512.png";
-const brandLogoHref = "assets/logo_bg_icons/CLEMENSound-Logo-WH.png";
+const faviconHref = "assets/logo_bg_icons/favicon_BK_512.webp";
+const brandLogoHref = "assets/logo_bg_icons/CLEMENSound-Logo-WH.webp";
 const copyrightText = "© 2026 CLEMENSound. All rights reserved.";
 const businessInfo = {
   company: "상호: 클레멘사운드",
@@ -81,14 +81,14 @@ function renderFavicon() {
   const existing = document.querySelector('link[rel="icon"]');
   if (existing) {
     existing.href = faviconHref;
-    existing.type = "image/png";
+    existing.type = "image/webp";
     return;
   }
 
   const favicon = document.createElement("link");
   favicon.rel = "icon";
   favicon.href = faviconHref;
-  favicon.type = "image/png";
+  favicon.type = "image/webp";
   document.head.append(favicon);
 }
 
