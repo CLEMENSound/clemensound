@@ -25,7 +25,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
-    <script src="https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js" defer></script>
+    <script src="https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js" defer></script>
   </head>
   <body data-page="contact">
     <div data-header></div>
@@ -143,6 +143,11 @@
               <label><input type="checkbox" name="needs" value="교육 / 세미나" /> 교육 / 세미나</label>
             </fieldset>
 
+            <div id="contact-estimate" hidden>
+              <label for="contact-quote">선택한 견적</label>
+              <textarea id="contact-quote" rows="10" readonly></textarea>
+              <p id="contact-trip-status" role="status"></p>
+            </div>
             <label for="message">
               문의 내용
               <textarea id="message" name="message" rows="6" placeholder="행사 순서, 필요한 장비, 현재 문제 증상 등을 적어주세요." required></textarea>
@@ -197,8 +202,11 @@
     </div>
 
     <div data-footer></div>
+    <script src="estimate-config.js?v=venue-power"></script>
+    <script src="estimate-calculator.js?v=venue-power"></script>
+    <script src="estimate.js?v=venue-power"></script>
     <script src="common.js"></script>
     <script src="script.js"></script>
-    <script src="contact.js?v=20260425-forms-7"></script>
+    <script src="contact.js?v=venue-power"></script>
   </body>
 </html>

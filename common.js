@@ -69,7 +69,7 @@ const navItems = [
       { label: "케이블", href: "equipment.html#cables" },
     ],
   },
-  { key: "price", label: "가격", href: "price.html" },
+  { key: "price", label: "견적", href: "estimate.html" },
   { key: "contact", label: "문의", href: "contact.html" },
 ];
 
@@ -417,6 +417,7 @@ function setupImagePreview() {
     const image = trigger.querySelector("img");
     if (!image) return;
 
+    trigger.setAttribute("data-preview-click-only", "");
     trigger.dataset.previewSrc = trigger.dataset.previewSrc || image.getAttribute("src") || "";
     trigger.dataset.previewTitle = trigger.dataset.previewTitle || image.getAttribute("alt") || "";
     trigger.setAttribute("role", "button");
@@ -428,6 +429,22 @@ function setupImagePreview() {
     ".record-photo-main, .record-subphoto, .equipment-photo, [data-preview-src]"
   );
   if (!previewTriggers.length) return;
+
+  // 각 기록의 대표 사진과 서브 사진만 연결하고, 클릭한 사진부터 엽니다.
+  document.querySelectorAll(".record-photos").forEach(group => {
+    const photos = Array.from(group.querySelectorAll(".record-photo-main, .record-subphoto"))
+      .filter(trigger => trigger.closest(".record-photos") === group && trigger.dataset.previewSrc);
+    if (photos.length < 2) return;
+    photos.forEach((trigger, index) => {
+      trigger.previewGallery = {
+        count: photos.length,
+        index,
+        move(delta) {
+          openPreview(photos[(index + delta + photos.length) % photos.length], true);
+        }
+      };
+    });
+  });
 
   window.imagePreviewReady = true;
 
@@ -448,6 +465,48 @@ function setupImagePreview() {
   const closeButton = previewLayer.querySelector(".image-preview-close");
   let locked = false;
   let suppressPreviewUntil = 0;
+  let activeTrigger = null;
+  const navigation = document.createElement("div");
+  navigation.className = "preview-navigation";
+  navigation.hidden = true;
+  navigation.innerHTML = `
+    <button type="button" aria-label="이전 사진">‹</button>
+    <span aria-live="polite"></span>
+    <button type="button" aria-label="다음 사진">›</button>
+  `;
+  previewLayer.querySelector(".image-preview-card").append(navigation);
+  function movePhoto(delta) {
+    const gallery = activeTrigger?.previewGallery;
+    if (!gallery || gallery.count < 2) return;
+    locked = true;
+    gallery.move(delta);
+  }
+  const [prev, next] = navigation.querySelectorAll("button");
+  prev.onclick = () => movePhoto(-1);
+  next.onclick = () => movePhoto(1);
+  for (const type of ["pointerup", "click"]) {
+    navigation.addEventListener(type, event => event.stopPropagation());
+  }
+  let start = null;
+  previewImage.addEventListener("pointerdown", event => {
+    if (!locked || navigation.hidden || !event.isPrimary) return;
+    start = { x: event.clientX, y: event.clientY, id: event.pointerId };
+    previewImage.setPointerCapture(event.pointerId);
+  });
+  previewImage.addEventListener("pointercancel", () => { start = null; });
+  previewImage.addEventListener("pointerup", event => {
+    if (!start || event.pointerId !== start.id) return;
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    start = null;
+    if (Math.abs(dx) < 40 || Math.abs(dx) <= Math.abs(dy)) return;
+    event.stopPropagation();
+    movePhoto(dx < 0 ? 1 : -1);
+    // 스와이프 직후 생성되는 클릭으로 팝업이 닫히지 않도록 합니다.
+    const swallow = e => e.stopPropagation();
+    previewImage.addEventListener("click", swallow, { once: true });
+    setTimeout(() => previewImage.removeEventListener("click", swallow), 400);
+  });
 
   function openPreview(trigger, lock = false) {
     if (Date.now() < suppressPreviewUntil) return;
@@ -456,6 +515,10 @@ function setupImagePreview() {
     const src = trigger.dataset.previewSrc || image?.getAttribute("src");
     if (!src) return;
 
+    activeTrigger = trigger;
+    const gallery = trigger.previewGallery;
+    navigation.hidden = !gallery || gallery.count < 2;
+    if (!navigation.hidden) navigation.querySelector("span").textContent = (gallery.index + 1) + " / " + gallery.count;
     locked = lock;
     previewImage.src = src;
     const title = getPreviewTitle(trigger, image);
@@ -467,6 +530,8 @@ function setupImagePreview() {
 
   function closePreview(force = false) {
     if (locked && !force) return;
+    activeTrigger = null;
+    start = null;
     locked = false;
     if (force) suppressPreviewUntil = Date.now() + 350;
     previewLayer.hidden = true;
@@ -481,7 +546,14 @@ function setupImagePreview() {
   }
 
   previewTriggers.forEach((trigger) => {
-    const supportsHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    trigger.addEventListener("previewchange", () => {
+      if (activeTrigger === trigger) openPreview(trigger, locked);
+    });
+    trigger.addEventListener("previewreset", () => {
+      if (activeTrigger === trigger) closePreview(true);
+    });
+    const supportsHover = !trigger.hasAttribute("data-preview-click-only") &&
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
     if (supportsHover) {
       trigger.addEventListener("mouseenter", () => openPreview(trigger));
@@ -521,6 +593,10 @@ function setupImagePreview() {
 
   window.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closePreview(true);
+    if (locked && !navigation.hidden && ["ArrowLeft", "ArrowRight"].includes(event.key)) {
+      event.preventDefault();
+      movePhoto(event.key === "ArrowLeft" ? -1 : 1);
+    }
   });
 }
 

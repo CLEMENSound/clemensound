@@ -28,18 +28,19 @@ function formatPhone(value) {
    📍 주소 검색
 ========================= */
 function openAddressSearch() {
-  if (!window.daum?.Postcode) {
+  if (!window.kakao?.Postcode) {
     alert("주소 검색을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.");
     return;
   }
 
-  new window.daum.Postcode({
+  new window.kakao.Postcode({
     oncomplete(data) {
       let fullAddress = data.roadAddress || data.jibunAddress;
       const extras = [data.bname, data.buildingName].filter(Boolean).join(", ");
       if (extras) fullAddress += ` (${extras})`;
 
       addressInput.value = fullAddress;
+      addressInput.dispatchEvent(new CustomEvent("venuechange", {detail: data.roadAddress || data.jibunAddress}));
       document.querySelector("#address_detail").focus();
     },
   }).open();
@@ -66,6 +67,9 @@ function safeOpenAddress() {
 ========================= */
 function buildPayload() {
   const formData = new FormData(form);
+
+  const quote = document.querySelector("#contact-quote")?.value;
+  if (quote) formData.set("message", [quote, formData.get("message")].filter(Boolean).join("\n\n"));
 
   const selectedNeeds = formData.getAll("needs").join(", ");
   formData.delete("needs");

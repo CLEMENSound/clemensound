@@ -60,6 +60,7 @@ function doGet() {
 function doPost(e) {
   try {
     const data = parseRequestData(e);
+    if (data.action === "estimateTrip") return estimateTrip_(data.destination);
     Logger.log(JSON.stringify(data));
 
     const hasFormData = [
@@ -135,5 +136,43 @@ function doPost(e) {
       script_version: SCRIPT_VERSION,
       error: error.message
     });
+  }
+}
+
+// Apps Script 프로젝트 설정 > 스크립트 속성에 KAKAO_REST_API_KEY 등록.
+// 기존 문의용 웹 앱을 새 버전으로 업데이트하세요. 키는 브라우저에 전달하지 않습니다.
+function estimateTrip_(destination) {
+  try {
+    const key = PropertiesService.getScriptProperties().getProperty("KAKAO_REST_API_KEY");
+    if (!key || typeof destination !== "string" || !destination.trim() || destination.length > 120)
+      return jsonResponse({ result: "unavailable" });
+    const origin = "서울특별시 금천구 독산로22길 35-14";
+    const request = url => ({ url, headers: { Authorization: "KakaoAK " + key }, muteHttpExceptions: true });
+    function getPair(urls) {
+      return UrlFetchApp.fetchAll(urls.map(request)).map(response => {
+        if (response.getResponseCode() !== 200) throw Error("Route request failed");
+        return JSON.parse(response.getContentText());
+      });
+    }
+    const points = getPair([origin, destination.trim()].map(address =>
+      "https://dapi.kakao.com/v2/local/search/address.json?analyze_type=exact&query=" + encodeURIComponent(address)
+    )).map(result => {
+      if (result.documents.length !== 1) throw Error("Ambiguous address");
+      const point = result.documents[0];
+      if (!point.x || !point.y) throw Error("No coordinates");
+      return point.x + "," + point.y;
+    });
+    if (points[0] === points[1]) return jsonResponse({ result:"route", outbound:0, inbound:0 });
+    const distances = getPair(points.map((from, i) =>
+      "https://apis-navi.kakaomobility.com/v1/directions?origin=" + from +
+      "&destination=" + points[1-i] + "&priority=RECOMMEND&summary=true"
+    )).map(result => {
+      const route = result.routes[0];
+      if (route.result_code !== 0 || !(route.summary.distance > 0)) throw Error("No route");
+      return route.summary.distance;
+    });
+    return jsonResponse({ result:"route", outbound:distances[0], inbound:distances[1] });
+  } catch (error) {
+    return jsonResponse({ result:"unavailable" });
   }
 }

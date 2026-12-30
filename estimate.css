@@ -1,0 +1,270 @@
+#estimate[hidden] { display:none }
+#estimate { margin-bottom:80px; word-break:keep-all; scroll-margin-top:20px }
+#estimate-title { font-size:clamp(32px,5vw,56px); margin:0 0 32px }
+.estimate-grid { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(350px,1fr); gap:5%; align-items:start }
+.estimate-grid > div { min-width:0 }
+#estimate h3, #estimate label[for] { font-size:20px; font-weight:700; margin:32px 0 8px }
+#estimate p:not(.eyebrow) { font-size:14px; line-height:1.7; color:var(--muted); margin:8px 0 16px }
+#estimate-service { display:block; width:100%; font:inherit; background:var(--panel-2); border:1px solid var(--gold); padding:15px 10px; border-radius:10px; color:var(--text); margin:14px 0 10px; text-overflow:ellipsis }
+.estimate-row, #estimate-options label { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 0; font-size:15px }
+#estimate-options > div { border-bottom:1px solid var(--line) }
+#estimate label:has(input) { cursor:pointer; min-height:48px }
+#estimate input { accent-color:var(--gold); width:18px; height:18px; margin:0 }
+#estimate small { display:block; color:var(--muted); font-size:13px; margin-top:4px }
+#estimate label > small { margin:0 0 0 auto; text-align:right; white-space:nowrap }
+#estimate label > span { min-width:0; overflow-wrap:anywhere }
+#estimate label > span small { line-height:1.5; white-space:pre-line }
+#estimate label > input { flex-shrink:0 }
+#estimate button { color:var(--gold); cursor:pointer; background:transparent; border:1px solid var(--line); border-radius:9px; padding:8px 12px; font:inherit; font-size:14px }
+#estimate button:hover:not(:disabled), #estimate label:has(:checked) { color:var(--gold); border-color:var(--gold) }
+.estimate-counter { display:flex; align-items:center; text-align:center }
+.estimate-counter output { min-width:64px }
+#estimate .estimate-counter button { width:42px; height:42px; background:var(--panel-2); font-size:19px }
+#estimate button:disabled { opacity:.35; cursor:default }
+#estimate-extras { display:flex; flex-wrap:wrap; gap:8px }
+#estimate-extras label { display:flex; align-items:center; gap:8px; font-size:14px; padding:10px; border:1px solid var(--line); border-radius:9px }
+.estimate-summary { position:sticky; top:calc(var(--header-height) + 16px); border:1px solid var(--line); padding:12px 26px 22px; background:var(--panel); border-radius:18px; max-height:calc(100dvh - 110px); overflow:auto }
+.estimate-summary strong { font-size:21px }
+#estimate-result { border-top:1px solid var(--line); margin:6px 0; padding-top:10px }
+#estimate-result b { white-space:nowrap; font-variant-numeric:tabular-nums }
+#estimate-result .estimate-row:nth-last-of-type(3) { border-top:1px solid var(--line); margin-top:10px; padding-top:20px }
+#estimate-result .estimate-row:last-of-type { color:var(--gold); flex-wrap:wrap; font-size:17px }
+#estimate-result .estimate-row:last-of-type b { font-size:clamp(21px,2vw,28px) }
+#estimate-contact, #estimate-print { width:100%; margin-top:10px }
+@media(max-width:830px) {
+  .estimate-grid { grid-template-columns:100%; gap:24px }
+  .estimate-summary { position:static; max-height:none; padding:10px 16px 18px }
+  #estimate-service { font-size:16px }
+}
+@media print {
+  body[data-page="price"] :is(header,footer,body > :not(main),.estimate-mobile,.page-hero,.price-container > :not(#estimate),.estimate-grid > div,button,a,.eyebrow) { display:none !important }
+  body[data-page="price"], #estimate * { color:black !important; background:white !important; overflow:visible; max-height:none; box-shadow:none }
+  .estimate-grid { display:block }
+  .estimate-summary { position:static }
+  #estimate-title::before { content:"CLEMENSound  ·  "; font-size:22px }
+  #estimate-title { font-size:28px }
+  .price-section { padding:0 }
+}
+.estimate-mobile { display:none }
+@media screen and (max-width:830px) {
+  .estimate-mobile { display:block; position:sticky; top:var(--header-height); z-index:3; padding:14px 4px; background:var(--panel-2); color:var(--gold); font-size:15px; font-weight:700; border-radius:10px; text-align:center; margin-bottom:20px }
+  #estimate-summary { scroll-margin-top:70px }
+}
+@media screen and (max-width:640px) {
+  .estimate-mobile { top:var(--mobile-header-height) }
+}
+
+.estimate-service-card {
+  margin-top:16px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:linear-gradient(125deg,rgba(215,180,106,.07),transparent 70%),var(--panel);
+  overflow:hidden;
+}
+#estimate #estimate-photo {
+  display:block;
+  width:100%;
+  border:0;
+  border-radius:0;
+  padding:0;
+  cursor:zoom-in;
+  overflow:hidden;
+  background:#080808;
+}
+#estimate #estimate-photo:focus-visible { outline:2px solid var(--gold); outline-offset:-3px }
+#estimate #estimate-photo[hidden], #estimate #estimate-photo:empty, #estimate-kit[hidden] { display:none }
+#estimate-photo img { display:block; width:100%; height:auto; max-height:420px; object-fit:contain; background:#080808 }
+.estimate-copy { padding:clamp(16px,2vw,24px) }
+.estimate-copy h4 { margin:0; font-size:19px; line-height:1.45; color:var(--gold) }
+#estimate #estimate-description { color:var(--white-soft); margin:8px 0 0; white-space:pre-line; overflow-wrap:anywhere }
+#estimate-tags:not(:empty) { display:flex; flex-wrap:wrap; gap:6px; margin-top:16px }
+#estimate-tags span { padding:5px 9px; border-radius:6px; background:rgba(255,255,255,.06); font-size:13px; color:var(--white-soft) }
+#estimate-kit { margin-top:18px; padding-top:16px; border-top:1px solid var(--line); font-size:15px }
+#estimate-kit dl { margin:12px 0 0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px }
+#estimate-kit dl div { padding:12px 14px; border:1px solid var(--line); border-radius:10px; background:rgba(0,0,0,.22); overflow-wrap:anywhere }
+#estimate-kit dt { font-size:13px; color:var(--muted) }
+#estimate-kit dd { margin:5px 0 0; font-weight:600; line-height:1.5 }
+#estimate-tags:not(:empty)::before { content:"추천 행사"; width:100%; margin-bottom:4px; font-size:14px; font-weight:600 }
+#estimate #estimate-note { margin:16px 0 0; padding-left:12px; border-left:2px solid var(--gold) }
+.estimate-terms { font-size:14px; line-height:1.7; border-top:1px solid var(--line); padding:10px 0 }
+.estimate-terms summary { color:var(--gold); cursor:pointer }
+.estimate-terms ul { margin:10px 0; padding-left:18px; color:var(--white-soft) }
+.estimate-terms li + li { margin-top:6px }
+@media(max-width:480px) {
+  #estimate-kit dl { grid-template-columns:1fr; gap:0 }
+  #estimate-kit dl div { display:flex; align-items:baseline; justify-content:space-between; gap:10px; border:0; border-bottom:1px solid var(--line); border-radius:0; background:none; padding:10px 0 }
+  #estimate-kit dt { flex:0 0 40% }
+  #estimate-kit dd { margin:0; text-align:right; font-size:14px }
+}
+@media print { .estimate-terms { display:none } }
+
+#estimate-options .estimate-stock {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:5px 10px;
+}
+#estimate .estimate-limit { grid-column:1 / -1; color:var(--gold); margin:0 }
+@media (max-width:480px) {
+  #estimate-options .estimate-stock { grid-template-columns:1fr }
+  .estimate-stock .estimate-counter { justify-self:end; grid-row:3 }
+}
+
+.estimate-group { margin:20px 0 14px }
+.estimate-group strong { font-size:16px; color:var(--white-soft) }
+#estimate #estimate-intro { margin:6px 0 }
+#estimate-english { margin-top:5px; font-size:14px; font-weight:600; color:var(--white-soft); white-space:pre-wrap }
+#estimate-kit dl div:last-child:nth-child(odd) { grid-column:1/-1 }
+#estimate-service optgroup { background:var(--panel-2); color:var(--gold) }
+#estimate-service option { color:var(--text) }
+
+.estimate-policy {
+  margin-top:16px;
+  padding:clamp(14px,2vw,22px);
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:14px;
+}
+.estimate-policy strong { color:var(--gold); font-size:17px }
+#estimate .estimate-policy p:last-child { margin:14px 0 0 }
+#estimate-venues label, #estimate-shifts > div > label {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  gap:10px;
+  align-items:center;
+  padding:14px 0;
+  font-size:15px;
+  border-top:1px solid var(--line);
+}
+.estimate-policy b { font-size:14px; color:var(--gold) }
+.estimate-labor { padding:0 0 16px; font-size:14px }
+#estimate .estimate-labor input {
+  display:block; width:100%; height:44px; margin:8px 0;
+  padding:8px 12px; background:var(--panel-2); color:var(--text);
+  border:1px solid var(--line); border-radius:8px; font-size:16px;
+}
+#estimate .estimate-labor small { line-height:1.6 }
+#estimate-result .estimate-row span { overflow-wrap:anywhere }
+@media(max-width:480px) {
+  #estimate-venues label, #estimate-shifts > div > label { grid-template-columns:auto minmax(0,1fr); gap:6px 10px }
+  .estimate-policy b { grid-column:2 }
+}
+
+.estimate-duration { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; max-width:340px }
+.estimate-duration label { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:8px; white-space:nowrap }
+#estimate .estimate-duration input { min-width:0; width:100%; text-align:right }
+#estimate .estimate-duration + small { color:var(--gold) }
+
+.estimate-tabs {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
+  margin:0 0 30px;
+  scroll-margin-top:16px;
+}
+#estimate .estimate-tabs button {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  min-height:62px;
+  padding:10px;
+  background:var(--panel);
+  color:var(--white-soft);
+  font-size:15px;
+  font-weight:700;
+  line-height:1.45;
+}
+#estimate .estimate-tabs button span { color:var(--gold); font-size:13px }
+#estimate .estimate-tabs button[aria-selected="true"], #estimate #step-next {
+  color:var(--bg);
+  background:var(--gold);
+  border-color:var(--gold);
+}
+#estimate .estimate-tabs button[aria-selected="true"] span { color:inherit }
+#estimate .estimate-tabs button:focus-visible { outline:2px solid var(--text); outline-offset:2px }
+#estimate .estimate-steps h3 { margin-top:0 }
+.estimate-navigation { display:flex; gap:12px; margin-top:24px; border-top:1px solid var(--line); padding-top:20px }
+#estimate .estimate-navigation button { padding:12px 20px; font-weight:700; min-height:46px }
+#estimate #step-next { margin-left:auto }
+#estimate [role="tabpanel"][hidden], #estimate #step-back[hidden] { display:none }
+@media(max-width:960px) {
+  .estimate-tabs { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin-bottom:16px }
+  #estimate .estimate-tabs button { min-height:52px; padding:8px 10px; gap:7px; font-size:14px; text-align:left; justify-content:flex-start }
+}
+@media(max-width:480px) {
+  #estimate .estimate-tabs button { font-size:13px; padding:7px; gap:5px }
+  #estimate .estimate-navigation button { padding:12px 14px }
+}
+@media print { .estimate-tabs { display:none } }
+
+#estimate-travel { padding:12px 0 16px; border-top:1px solid var(--line); font-size:14px }
+#estimate-travel strong { font-size:16px }
+#estimate-travel small { line-height:1.55 }
+.trip-entry { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px; margin:10px 0 6px }
+#estimate #estimate-travel input { width:100%; min-width:0; height:42px; margin:0; padding:8px; font-size:16px; border:1px solid var(--line); border-radius:8px; background:var(--panel-2); color:var(--text) }
+#estimate #trip-calc { width:100%; min-height:42px; border-color:var(--gold) }
+#trip-manual summary { padding:10px 0; cursor:pointer; color:var(--white-soft) }
+#trip-status { color:var(--gold); line-height:1.6; overflow-wrap:anywhere }
+#trip-print { display:none }
+#estimate-base-time { padding:10px 12px; border-left:2px solid var(--gold); background:var(--panel) }
+@media print {
+  #estimate-travel { display:none }
+  #trip-print { display:block; white-space:pre-line; overflow-wrap:anywhere }
+}
+
+#estimate #trip-address { cursor:pointer; caret-color:transparent; text-overflow:ellipsis }
+
+#estimate-power label {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:13px 0;
+  border-top:1px solid var(--line);
+  font-size:15px;
+  line-height:1.5;
+}
+#estimate-result p { white-space:pre-line }
+
+.estimate-crew-heading { display:flex; align-items:center; flex-wrap:wrap; gap:8px 14px }
+#estimate-crew { padding:6px 10px; border:1px solid var(--line); border-radius:8px; font-size:14px; line-height:1.5; font-weight:600; background:var(--panel-2); color:var(--white-soft) }
+
+#estimate-thumbs:not([hidden]) {
+  position:relative;
+  display:flex;
+  gap:9px;
+  overflow-x:auto;
+  padding:12px 16px;
+  background:#090909;
+  scrollbar-width:thin;
+}
+#estimate #estimate-thumbs button {
+  flex:0 0 auto;
+  width:84px;
+  height:58px;
+  padding:2px;
+  border:2px solid transparent;
+  overflow:hidden;
+  opacity:.68;
+}
+#estimate #estimate-thumbs button:is([aria-pressed="true"],:hover,:focus-visible) {
+  opacity:1;
+  border-color:var(--gold);
+}
+#estimate-thumbs img { width:100%; height:100%; object-fit:cover; border-radius:5px }
+@media (max-width:480px) {
+  #estimate #estimate-thumbs button { width:70px; height:50px }
+}
+
+@media (hover:hover) and (pointer:fine) {
+  #estimate-photo img {
+    transition:transform .28s ease-out, box-shadow .28s ease-out, filter .28s ease-out;
+  }
+  #estimate-photo:hover img {
+    transform:translateY(-5px) scale(1.015);
+    filter:brightness(1.07);
+    box-shadow:0 12px 22px rgba(0,0,0,.45);
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  #estimate-photo img, #estimate-photo:hover img { transform:none; transition:none }
+}
