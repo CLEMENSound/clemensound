@@ -87,7 +87,7 @@
   }
 
   if (!config?.services || !Array.isArray(config.options)) return;
-  const services = Object.values(config.services);
+  const services = calc.serviceChoices(config);
   if (!services.length || services.some(s => !s.onRequest && !(s.price > 0))) return;
   const mobile = document.createElement("a");
   mobile.className = "estimate-mobile";
@@ -105,7 +105,18 @@
     select.append(list);
   }
   const controls = [];
-  const current = () => services[select.value];
+  const staffing = byId("estimate-staffing");
+  let activeService;
+  function current() {
+    const service = services[select.value];
+    if (activeService !== service) {
+      activeService = service;
+      byId("estimate-staffing-field").hidden = !service.variants;
+      staffing.replaceChildren(...(service.variants || []).map((v, i) =>
+        new Option(v.name + " · " + priceLabel(v), i)));
+    }
+    return service.variants?.[staffing.value] || service;
+  }
   const tablist = panel.querySelector('[role="tablist"]');
   const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
   const back = byId("step-back");
@@ -549,6 +560,7 @@
     return text;
   }
   select.onchange = update;
+  staffing.onchange = update;
   byId("estimate-reset").onclick = () => {
     address.value = "";
     clearTrip();

@@ -1,5 +1,21 @@
 // 견적 계산 전용. 화면 요소나 네트워크에 접근하지 않습니다.
 (() => {
+  function dailyCost(labor, crew = {}) {
+    return Object.entries(crew).reduce((sum, [role, n]) => sum + labor.daily[role] * n, 0);
+  }
+
+  function serviceChoices(config) {
+    return Object.values(config.services).map(service => {
+      if (!service.staffing) return service;
+      const variants = service.staffing.map(choice => ({
+        ...service, ...choice,
+        price: dailyCost(config.labor, choice.crew),
+        equipment: Object.keys(choice.crew).flatMap(role => service.duties[role]),
+      }));
+      return { ...service, variants, price: Math.min(...variants.map(v => v.price)) };
+    });
+  }
+
   function quantity(service, option, requested) {
     const { stock, max } = option;
     const base = (service.equipment || []).reduce((n, entry) => {
@@ -31,8 +47,7 @@
   function calculate(config, service, selections, venue, shifts, power) {
     const items = [{ name: service.name, amount: service.price }];
     const pending = [];
-    let daily = Object.entries(service.crew || {}).reduce(
-      (sum, [role, n]) => sum + config.labor.daily[role] * n, 0);
+    let daily = dailyCost(config.labor, service.crew);
     for (const option of selections) {
       // 2단계를 생략해도 4단계의 별도 상담 항목은 유지합니다.
       if (service.skipOptions && (option.price || option.consult)) continue;
@@ -73,5 +88,5 @@
     const vat = Math.round(subtotal / 10);
     return { subtotal, vat, total: subtotal + vat };
   }
-  window.estimateCalculator = { quantity, travel, calculate, totals };
+  window.estimateCalculator = { serviceChoices, quantity, travel, calculate, totals };
 })();

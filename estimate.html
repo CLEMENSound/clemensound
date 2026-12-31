@@ -25,7 +25,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css?v=record-gallery" />
-    <link rel="stylesheet" href="estimate.css?v=record-gallery" />
+    <link rel="stylesheet" href="estimate.css?v=staffing-1" />
     <script src="https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js" defer></script>
   </head>
   <body data-page="price">
@@ -57,6 +57,10 @@
                 <div id="step-panel-0" role="tabpanel" aria-labelledby="step-tab-0">
                   <label id="rates" for="estimate-service">기본 서비스 선택</label>
                   <select id="estimate-service"></select>
+                  <div id="estimate-staffing-field" hidden>
+                    <label for="estimate-staffing">현장 지원 인력 선택</label>
+                    <select id="estimate-staffing"></select>
+                  </div>
                   <div class="estimate-group">
                     <strong id="estimate-category"></strong>
                     <p id="estimate-intro"></p>
@@ -157,8 +161,8 @@
     <div data-footer></div>
     <script src="common.js?v=record-gallery"></script>
     <script src="script.js"></script>
-    <script src="estimate-config.js?v=webp-1" defer></script>
-    <script src="estimate-calculator.js?v=record-gallery" defer></script>
-    <script src="estimate.js?v=record-gallery" defer></script>
+    <script src="estimate-config.js?v=staffing-1" defer></script>
+    <script src="estimate-calculator.js?v=staffing-1" defer></script>
+    <script src="estimate.js?v=staffing-1" defer></script>
   </body>
 </html>
