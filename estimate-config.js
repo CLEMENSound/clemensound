@@ -27,13 +27,41 @@ window.estimateConfig = {
   // crew는 기본요금에 포함된 인원입니다. 예시 { main: 1, rf: 1, assistant: 1 }
   // 기본 인력은 일당을 다시 청구하지 않으며 조조·심야 할증에만 반영됩니다.
   services: {
+
+    support: {
+      group: "event",
+      name: "음향· RF 보조",
+      english: "RF & Sound Assistant",
+      crew: { assistant: 1 },
+      crewLabel: "음향· RF 보조 엔지니어",
+      priceFromCrew: true,
+      requestType: "현장 오퍼레이팅",
+      photos: [
+        { photo: "../estimate/Sound RF Assistant.webp", alt: "음향· RF 보조" },
+			],
+      description: "메인 엔지니어와 협업해 무선 마이크 관리와 무대 음향 설치· 운영· 철수를 함께 지원합니다.",
+      heading: "서비스 구성",
+      equipment: [
+        ["주파수 관리", "무선 주파수 스캔, 간섭 점검 및 마이크 채널 설정"],
+        ["마이크 배정", "송수신기와 안테나 점검, 출연자별 마이크 배정"],
+        ["공연 중 모니터링", "배터리 잔량과 무선 수신 상태 확인 및 관리"],
+        ["장비 설치", "장비 반입, 스피커와 마이크 설치, 오디오·전원 케이블 연결"],
+        ["무대 운영", "무대 마이크와 핀마이크 착용, 모니터 세팅, 리허설 및 현장 운영 지원"],
+        ["철수", "시스템 철수, 장비 정리 및 반출"],
+      ],
+      tags: ["연극", "뮤지컬", "콘서트", "음악회", "합창제", "기업 행사", "학교 축제"],
+      note: "메인 엔지니어 및 장비는 포함되지 않습니다. 장비 대여료, 출장비 및 조조· 심야 작업 비용은 별도입니다.",
+    },
+
     operating: {
       group: "event",
       name: "오퍼레이팅", english: "Sound Operating",
       price: 300000,
       crew: { main: 1, rf: 0, assistant: 0 },
       requestType: "현장 오퍼레이팅",
-      photos: [			],
+      photos: [	
+        { photo: "../estimate/Sound Operating.webp", alt: "음향· RF 보조" },
+					],
       description: "행사장에 설치된 기존 음향 시스템을 활용하여 전문 엔지니어가 안정적인 현장 음향을 운영합니다.",
       heading: "서비스 구성",
       equipment: [
@@ -47,35 +75,7 @@ window.estimateConfig = {
       tags: ["종교행사", "기업 및 기관 행사", "학교 행사", "문화공연", "밴드 공연"],
       note: "기존 장비의 상태와 사용 가능 여부를 사전에 확인하며, 추가 장비 및 현장 답사가 필요한 경우 별도 비용이 발생할 수 있습니다.",
     },
-    support: {
-      group: "event",
-      name: "RF· 음향 보조 엔지니어",
-      english: "RF Engineer & Sound Assistant",
-      requestType: "현장 오퍼레이팅",
-      photos: [],
-      description: "무선 마이크의 주파수 관리부터 무대 설치와 철수까지, 메인 엔지니어와 협업해 공연과 행사의 현장 운영을 지원합니다.",
-      heading: "선택한 인력의 업무",
-      // 각 역할의 요금과 할증은 위 labor.daily의 일당을 사용합니다.
-      staffing: [
-        { name: "음향 보조 엔지니어 1인", crew: { assistant: 1 }, english: "Sound Assistant" },
-        { name: "RF 엔지니어 1인", crew: { rf: 1 }, english: "RF Engineer" },
-        { name: "RF·음향 보조 엔지니어 각 1인", crew: { rf: 1, assistant: 1 } },
-      ],
-      duties: {
-        rf: [
-          ["RF · 주파수 관리", "주파수 스캔과 간섭 점검, 무선 마이크 채널 설정"],
-          ["RF · 장비 점검", "송수신기와 안테나 점검, 출연자별 마이크 배정"],
-          ["RF · 공연 중 모니터링", "배터리 잔량과 무선 수신 상태 확인 및 관리"],
-        ],
-        assistant: [
-          ["보조 · 장비 설치", "장비 반입, 스피커와 마이크 설치, 오디오·전원 케이블 연결"],
-          ["보조 · 무대 운영", "무대 마이크와 모니터 세팅, 리허설 및 현장 운영 지원"],
-          ["보조 · 철수", "시스템 철수, 장비 정리 및 반출"],
-        ],
-      },
-      tags: ["연극", "뮤지컬", "콘서트", "음악회", "합창제", "기업 행사", "학교 축제"],
-      note: "메인 엔지니어는 포함되지 않습니다. 장비 대여료, 출장비 및 조조·심야 작업 비용은 별도입니다.",
-    },
+
     essential: {
       outdoorPricing: true,
       group: "event",
@@ -84,7 +84,7 @@ window.estimateConfig = {
       crew: { main: 1, rf: 0, assistant: 0 },
       requestType: "음향 시스템 설치",
       photos: [
-        { photo: "../estimate/Essential.webp", alt: "디지털 믹서" },
+        { photo: "../estimate/Essential.webp", alt: "에센셜 패키지 구성" },
         { photo: "../estimate/behringer_XR18.webp", alt: "디지털 믹서" },
         { photo: "../estimate/JBL_PRX915+stand.webp", alt: "메인 스피커" },
         { photo: "../estimate/WATTS_MV4D.webp", alt: "무선 마이크" },
@@ -109,7 +109,7 @@ window.estimateConfig = {
       crew: { main: 1, rf: 1, assistant: 0 },
       requestType: "음향 시스템 설치",
       photos: [
-        { photo: "../estimate/Performance.webp", alt: "디지털 믹서" },
+        { photo: "../estimate/Performance.webp", alt: "퍼포먼스 패키지 구성" },
 				{ photo: "../estimate/behringer_WING-COMPACT.webp", alt: "디지털 믹서" },
 				{ photo: "../estimate/behringer_SD16.webp", alt: "스테이지 박스" },
         { photo: "../estimate/JBL_PRXONE.webp", alt: "메인 스피커" },
@@ -139,10 +139,12 @@ window.estimateConfig = {
       crew: { main: 1, rf: 1, assistant: 1 },
       requestType: "음향 시스템 설치",
       photos: [
-				{ photo: "../estimate/Signature.webp", alt: "디지털 믹서" },
+				{ photo: "../estimate/Signature.webp", alt: "시그니처 패키지 구성" },
+				{ photo: "../estimate/behringer_WING-COMPACT.webp", alt: "디지털 믹서" },
 				{ photo: "../estimate/behringer_SD16.webp", alt: "스테이지 박스" },
         { photo: "../estimate/JBL_PRX915+918XLF.webp", alt: "메인 스피커+서브 우퍼" },
         { photo: "../estimate/sennheiser_ew100g3_s.webp", alt: "무선 마이크" },
+        { photo: "../estimate/sennheiser_ew100g3_b.webp", alt: "무선 벨트팩 마이크" },
         { photo: "../estimate/JBL_EON712.webp", alt: "무대 모니터" },
         { photo: "../estimate/behringer_P2.webp", alt: "인이어 모니터" },
 

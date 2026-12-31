@@ -105,18 +105,7 @@
     select.append(list);
   }
   const controls = [];
-  const staffing = byId("estimate-staffing");
-  let activeService;
-  function current() {
-    const service = services[select.value];
-    if (activeService !== service) {
-      activeService = service;
-      byId("estimate-staffing-field").hidden = !service.variants;
-      staffing.replaceChildren(...(service.variants || []).map((v, i) =>
-        new Option(v.name + " · " + priceLabel(v), i)));
-    }
-    return service.variants?.[staffing.value] || service;
-  }
+  const current = () => services[select.value];
   const tablist = panel.querySelector('[role="tablist"]');
   const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
   const back = byId("step-back");
@@ -499,7 +488,7 @@
     byId("estimate-base-time").textContent = "기본 작업 " + config.labor.hoursPerDay + "시간(공연 시간 제외, 휴게시간 포함)을 초과한 시간만 ‘시간 연장’에서 선택하세요.";
     const roles = { main: "음향", rf: "RF", assistant: "보조" };
     const names = Object.keys(roles).filter(key => crew[key] > 0).map(key => roles[key]);
-    byId("estimate-crew").textContent = names.join(" + ") + " 엔지니어 " + people + "인";
+    byId("estimate-crew").textContent = s.crewLabel || names.join(" + ") + " 엔지니어 " + people + "인";
     byId("estimate-labor-basis").textContent = "1일 " + config.labor.hoursPerDay + "시간 기준으로 해당 시간의 인건비에만 할증이 적용됩니다.";
     byId("estimate-travel").hidden = Boolean(s.onRequest);
     const activeTrip = trip?.address === address.value.trim() ? trip : null;
@@ -560,7 +549,6 @@
     return text;
   }
   select.onchange = update;
-  staffing.onchange = update;
   byId("estimate-reset").onclick = () => {
     address.value = "";
     clearTrip();

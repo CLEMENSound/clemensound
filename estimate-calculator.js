@@ -5,15 +5,9 @@
   }
 
   function serviceChoices(config) {
-    return Object.values(config.services).map(service => {
-      if (!service.staffing) return service;
-      const variants = service.staffing.map(choice => ({
-        ...service, ...choice,
-        price: dailyCost(config.labor, choice.crew),
-        equipment: Object.keys(choice.crew).flatMap(role => service.duties[role]),
-      }));
-      return { ...service, variants, price: Math.min(...variants.map(v => v.price)) };
-    });
+    return Object.values(config.services).map(service => service.priceFromCrew
+      ? { ...service, price: dailyCost(config.labor, service.crew) }
+      : service);
   }
 
   function quantity(service, option, requested) {
