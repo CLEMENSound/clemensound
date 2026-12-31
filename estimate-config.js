@@ -49,7 +49,7 @@ window.estimateConfig = {
     },
     support: {
       group: "event",
-      name: "RF·음향 보조 엔지니어",
+      name: "RF· 음향 보조 엔지니어",
       english: "RF Engineer & Sound Assistant",
       requestType: "현장 오퍼레이팅",
       photos: [],
