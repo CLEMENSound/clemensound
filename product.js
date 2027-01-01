@@ -1,5 +1,12 @@
 'use strict';
 (() => {
+if (location.protocol === 'file:' && location.hash === '#price-editor') {
+  const script = document.createElement('script');
+  script.src = 'product-local.js';
+  script.onerror = () => alert('관리용 product-local.js 파일을 찾을 수 없습니다.');
+  document.head.append(script);
+  return;
+}
 const data=catalogProducts;
 const $=id=>document.getElementById(id),src=i=>'assets/images/product/'+i;
 const bag=new Map();
@@ -22,8 +29,8 @@ function move(n){detail(visible[(visible.indexOf(data[current])+n+visible.length
 $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('put').onclick=()=>put(current);
 $('detail').onkeydown=e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)};
 document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-const preview = location.hash.startsWith('#preview=');
-let rates = productRates;
+const preview = location.protocol === 'file:' && location.hash.startsWith('#preview=');
+let rates = installationPrices.load();
 if (preview) {
   const banner = document.createElement('div');
   banner.className = 'preview-note';
@@ -36,8 +43,8 @@ if (preview) {
 const won = n => n == null ? '별도 상담' : n.toLocaleString('ko-KR') + '원';
 function price(id) {
   const value = rates[data[id].m];
-  return Number.isInteger(value) && value >= 0 && value <= 999999999
-    ? Math.round(value * 1.15)
+  return Number.isInteger(value) && value >= 0 && value <= 1200000000
+    ? value
     : null;
 }
 function calculate() {
@@ -82,7 +89,7 @@ function put(id) {
   picking=id;
   const e=data[id];
   $('pickProduct').innerHTML = `<img alt="" src="${src(e.a)}"><div><strong>${e.m}</strong>
-    <p class="muted">${e.k}</p><p>단가 ${won(price(id))} · 부가세 별도</p></div>`;
+    <p class="muted">${e.k}</p><p>단가 <span id="currentPrice">${won(price(id))}</span> · 부가세 별도</p></div>`;
   $('pickQty').value=bag.get(id) || 1;
   $('confirmQty').textContent=bag.has(id) ? '수량 변경' : '견적에 담기';
   pickAmount();
@@ -168,4 +175,26 @@ $('print').onclick=()=>{
   $('list').close();window.print();$('list').showModal();
 };
 const filters=setupProductFilters(draw);
+function syncPrices() {
+  const next = installationPrices.load();
+  if (JSON.stringify(next) === JSON.stringify(rates)) return;
+  rates = next;
+  filters.refresh();
+  if ($('picker').open) {
+    $('currentPrice').textContent = won(price(picking));
+    pickAmount();
+  }
+  if ($('list').open) rows();
+  $('copy').textContent = '견적 복사';
+}
+if (!preview) {
+  window.addEventListener('storage', event => {
+    if (!event.key || event.key === installationPrices.key) syncPrices();
+  });
+  window.addEventListener('focus', syncPrices);
+  window.addEventListener('pageshow', syncPrices);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) syncPrices();
+  });
+}
 })();

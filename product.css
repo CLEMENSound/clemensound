@@ -298,3 +298,14 @@ dialog::backdrop{background:#000c}
  #printout section p:nth-child(3){font-weight:bold;font-size:18px}
  #printout td:nth-child(n+3),#printout th:nth-child(n+3){text-align:right}
 }
+.rate-values {text-align:right}
+.rate-values small {margin-top:5px}
+.rate-values b,#exportRates {color:var(--gold)}
+#exportRates {margin:12px 14px 0 0;text-decoration:underline;font-size:13px}
+.manager #save {min-width:90px}
+@media (max-width:540px) {
+ .manager #save {min-width:78px}
+ .rate-values small {max-width:132px;overflow-wrap:anywhere}
+}
+
+#linkSales{color:var(--gold);margin:12px 14px 0 0;font-size:13px;text-decoration:underline}
