@@ -1,11 +1,10 @@
-// 2026 K2WAVE · m 모델명, c 분류, k 유형, h 사양, p 원본 쪽, a 사진, b 사양표
+// 2026 K2WAVE · m 모델명, c 분류, k 유형, h 사양, a 사진, b 사양표
 const catalogProducts = [
   {
     "m": "HB-8LA",
     "c": "스피커",
     "k": "패시브 스피커",
-    "h": "200 W · 8 Ω",
-    "p": 7,
+    "h": " 8인치 ·  200 W ·  8 Ω",
     "a": "001-hb-8la.webp",
     "b": "001-hb-8la-spec.webp"
   },
@@ -13,8 +12,7 @@ const catalogProducts = [
     "m": "HB-10LA",
     "c": "스피커",
     "k": "패시브 스피커",
-    "h": "300 W · 8 Ω",
-    "p": 7,
+    "h": " 10인치 ·  300 W ·  8 Ω",
     "a": "002-hb-10la.webp",
     "b": "002-hb-10la-spec.webp"
   },
@@ -23,7 +21,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "패시브 스피커",
     "h": "400 W · 8 Ω",
-    "p": 7,
     "a": "003-hb-12la.webp",
     "b": "003-hb-12la-spec.webp"
   },
@@ -32,7 +29,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "패시브 스피커",
     "h": "80 W · 8 Ω",
-    "p": 8,
     "a": "004-ha-5.webp",
     "b": "004-ha-5-spec.webp"
   },
@@ -41,7 +37,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "패시브 스피커",
     "h": "50 W · 16 Ω",
-    "p": 9,
     "a": "005-hs-3.webp",
     "b": "005-hs-3-spec.webp"
   },
@@ -50,7 +45,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "패시브 스피커",
     "h": "200 W · 8 Ω",
-    "p": 9,
     "a": "006-hs-8.webp",
     "b": "006-hs-8-spec.webp"
   },
@@ -59,7 +53,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "패시브 스피커",
     "h": "300 W · 8 Ω",
-    "p": 9,
     "a": "007-hs-10.webp",
     "b": "007-hs-10-spec.webp"
   },
@@ -68,7 +61,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "패시브 스피커",
     "h": "400 W · 8 Ω",
-    "p": 10,
     "a": "008-hs-12.webp",
     "b": "008-hs-12-spec.webp"
   },
@@ -77,7 +69,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "패시브 스피커",
     "h": "450 W · 8 Ω",
-    "p": 10,
     "a": "009-hs-15.webp",
     "b": "009-hs-15-spec.webp"
   },
@@ -86,7 +77,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "우퍼 스피커",
     "h": "500 W · 8 Ω",
-    "p": 10,
     "a": "010-hs-15b.webp",
     "b": "010-hs-15b-spec.webp"
   },
@@ -95,7 +85,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "패시브 스피커",
     "h": "60 W · 8 Ω",
-    "p": 11,
     "a": "011-hl-4.webp",
     "b": "011-hl-4-spec.webp"
   },
@@ -104,7 +93,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "패시브 스피커",
     "h": "120 W · 8 Ω",
-    "p": 11,
     "a": "012-hl-6.webp",
     "b": "012-hl-6-spec.webp"
   },
@@ -113,7 +101,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "패시브 스피커",
     "h": "200 W (AES) · 8 Ω",
-    "p": 11,
     "a": "013-hl-8.webp",
     "b": "013-hl-8-spec.webp"
   },
@@ -122,7 +109,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "패시브 스피커",
     "h": "300 W · 8 Ω",
-    "p": 11,
     "a": "014-hl-10.webp",
     "b": "014-hl-10-spec.webp"
   },
@@ -131,7 +117,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "패시브 스피커",
     "h": "400 W · 8 Ω",
-    "p": 12,
     "a": "015-hl-12.webp",
     "b": "015-hl-12-spec.webp"
   },
@@ -140,7 +125,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "패시브 스피커",
     "h": "500 W · 8 Ω",
-    "p": 12,
     "a": "016-hl-15.webp",
     "b": "016-hl-15-spec.webp"
   },
@@ -149,7 +133,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "모니터 스피커",
     "h": "500 W (AES) · 8 Ω",
-    "p": 12,
     "a": "017-hl-15m.webp",
     "b": "017-hl-15m-spec.webp"
   },
@@ -158,7 +141,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "모니터 스피커",
     "h": "300 W · 8 Ω",
-    "p": 12,
     "a": "018-hl-812m.webp",
     "b": "018-hl-812m-spec.webp"
   },
@@ -167,7 +149,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "패시브 스피커",
     "h": "120 W · 8 Ω",
-    "p": 13,
     "a": "019-hl-34.webp",
     "b": "019-hl-34-spec.webp"
   },
@@ -176,7 +157,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "패시브 스피커",
     "h": "150 W · 8 Ω",
-    "p": 13,
     "a": "020-hl-34s.webp",
     "b": "020-hl-34s-spec.webp"
   },
@@ -185,7 +165,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "패시브 스피커",
     "h": "240 W · 8 Ω",
-    "p": 13,
     "a": "021-hl-44.webp",
     "b": "021-hl-44-spec.webp"
   },
@@ -194,7 +173,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "패시브 스피커",
     "h": "240 W · 8 Ω / 100V",
-    "p": 13,
     "a": "022-hl-44t.webp",
     "b": "022-hl-44t-spec.webp"
   },
@@ -203,7 +181,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "패시브 스피커",
     "h": "240 W · 8 Ω",
-    "p": 14,
     "a": "023-hl-38.webp",
     "b": "023-hl-38-spec.webp"
   },
@@ -212,7 +189,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "패시브 스피커",
     "h": "300 W · 4 Ω",
-    "p": 14,
     "a": "024-hl-38s.webp",
     "b": "024-hl-38s-spec.webp"
   },
@@ -221,7 +197,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "저역 스피커",
     "h": "600 W · 4 Ω",
-    "p": 14,
     "a": "025-hl-210b.webp",
     "b": "025-hl-210b-spec.webp"
   },
@@ -230,7 +205,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "패시브 스피커",
     "h": "200 W · 8 Ω",
-    "p": 15,
     "a": "026-e-8.webp",
     "b": "026-e-8-spec.webp"
   },
@@ -239,7 +213,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "패시브 스피커",
     "h": "300 W · 8 Ω",
-    "p": 15,
     "a": "027-e-10.webp",
     "b": "027-e-10-spec.webp"
   },
@@ -248,7 +221,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "패시브 스피커",
     "h": "400 W · 8 Ω",
-    "p": 15,
     "a": "028-e-12.webp",
     "b": "028-e-12-spec.webp"
   },
@@ -257,7 +229,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "패시브 스피커",
     "h": "500 W · 8 Ω",
-    "p": 16,
     "a": "029-e-15.webp",
     "b": "029-e-15-spec.webp"
   },
@@ -266,7 +237,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "패시브 스피커",
     "h": "650 W · 8 Ω",
-    "p": 16,
     "a": "030-e-15h.webp",
     "b": "030-e-15h-spec.webp"
   },
@@ -275,7 +245,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "패시브 스피커",
     "h": "150 W · 8 Ω",
-    "p": 17,
     "a": "031-p-6.webp",
     "b": "031-p-6-spec.webp"
   },
@@ -284,7 +253,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "패시브 스피커",
     "h": "200 W · 8 Ω",
-    "p": 17,
     "a": "032-p-8.webp",
     "b": "032-p-8-spec.webp"
   },
@@ -293,7 +261,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "패시브 스피커",
     "h": "300 W · 8 Ω",
-    "p": 17,
     "a": "033-p-10.webp",
     "b": "033-p-10-spec.webp"
   },
@@ -302,7 +269,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "패시브 스피커",
     "h": "400 W · 8 Ω",
-    "p": 18,
     "a": "034-p-12.webp",
     "b": "034-p-12-spec.webp"
   },
@@ -311,7 +277,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "패시브 스피커",
     "h": "500 W · 8 Ω",
-    "p": 18,
     "a": "035-p-15.webp",
     "b": "035-p-15-spec.webp"
   },
@@ -320,7 +285,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "패시브 스피커",
     "h": "250 W · 8 Ω",
-    "p": 19,
     "a": "036-kp-8.webp",
     "b": "036-kp-8-spec.webp"
   },
@@ -329,7 +293,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "패시브 스피커",
     "h": "350 W · 8 Ω",
-    "p": 19,
     "a": "037-kp-10.webp",
     "b": "037-kp-10-spec.webp"
   },
@@ -338,7 +301,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "패시브 스피커",
     "h": "450 W · 8 Ω",
-    "p": 19,
     "a": "038-kp-12.webp",
     "b": "038-kp-12-spec.webp"
   },
@@ -347,7 +309,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "패시브 스피커",
     "h": "600 W · 8 Ω",
-    "p": 20,
     "a": "039-kp-15.webp",
     "b": "039-kp-15-spec.webp"
   },
@@ -356,7 +317,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "우퍼 스피커",
     "h": "600 W · 8 Ω",
-    "p": 20,
     "a": "040-kp-12b.webp",
     "b": "040-kp-12b-spec.webp"
   },
@@ -365,7 +325,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "우퍼 스피커",
     "h": "앰프 출력 사양 참조",
-    "p": 20,
     "a": "041-kp-12ba.webp",
     "b": "041-kp-12ba-spec.webp"
   },
@@ -374,7 +333,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "패시브 스피커",
     "h": "200 W · 8 Ω",
-    "p": 21,
     "a": "042-ts-8.webp",
     "b": "042-ts-8-spec.webp"
   },
@@ -383,7 +341,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "패시브 스피커",
     "h": "300 W · 8 Ω",
-    "p": 21,
     "a": "043-ts-10.webp",
     "b": "043-ts-10-spec.webp"
   },
@@ -392,7 +349,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "패시브 스피커",
     "h": "400 W · 8 Ω",
-    "p": 21,
     "a": "044-ts-12.webp",
     "b": "044-ts-12-spec.webp"
   },
@@ -401,7 +357,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "패시브 스피커",
     "h": "500 W · 8 Ω",
-    "p": 21,
     "a": "045-ts-15.webp",
     "b": "045-ts-15-spec.webp"
   },
@@ -410,7 +365,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "패시브 스피커",
     "h": "200 W · 8 Ω",
-    "p": 22,
     "a": "046-xt-8.webp",
     "b": "046-xt-8-spec.webp"
   },
@@ -419,7 +373,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "패시브 스피커",
     "h": "300 W ( AES ) · 8 Ω",
-    "p": 22,
     "a": "047-xt-10.webp",
     "b": "047-xt-10-spec.webp"
   },
@@ -428,7 +381,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "패시브 스피커",
     "h": "500 W · 8 Ω",
-    "p": 22,
     "a": "048-xt-12.webp",
     "b": "048-xt-12-spec.webp"
   },
@@ -437,7 +389,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "패시브 스피커",
     "h": "600 W · 8 Ω",
-    "p": 23,
     "a": "049-xt-15.webp",
     "b": "049-xt-15-spec.webp"
   },
@@ -446,7 +397,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "모니터 스피커",
     "h": "500 W · 8 Ω",
-    "p": 23,
     "a": "050-xt-12m.webp",
     "b": "050-xt-12m-spec.webp"
   },
@@ -455,7 +405,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "전천후 스피커",
     "h": "15/30/60 W 100V · 8 Ω",
-    "p": 24,
     "a": "051-wp-52ts.webp",
     "b": "051-wp-52ts-spec.webp"
   },
@@ -464,7 +413,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "전천후 스피커",
     "h": "37.5/75/150 W 100V · 8 Ω",
-    "p": 24,
     "a": "052-wp-82ts.webp",
     "b": "052-wp-82ts-spec.webp"
   },
@@ -473,7 +421,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "전천후 스피커",
     "h": "37.5/75/150 W 100V · 8 Ω",
-    "p": 24,
     "a": "053-wp-8ts.webp",
     "b": "053-wp-8ts-spec.webp"
   },
@@ -482,7 +429,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "전천후 스피커",
     "h": "75/150/300 W 100V · 8 Ω",
-    "p": 24,
     "a": "054-wp-12ts.webp",
     "b": "054-wp-12ts-spec.webp"
   },
@@ -491,7 +437,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "패션 스피커",
     "h": "70V / 100V · 8 Ω",
-    "p": 25,
     "a": "055-hwp-100.webp",
     "b": "055-hwp-100-spec.webp"
   },
@@ -500,7 +445,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "패션 스피커",
     "h": "50 W · 8 Ω",
-    "p": 25,
     "a": "056-hw-100.webp",
     "b": "056-hw-100-spec.webp"
   },
@@ -509,7 +453,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "천장형 스피커",
     "h": "40 W / 80 W · 4-16Ω / 70V 100V",
-    "p": 26,
     "a": "057-hsc-40.webp",
     "b": "057-hsc-40-spec.webp"
   },
@@ -518,7 +461,6 @@ const catalogProducts = [
     "c": "스피커",
     "k": "천장형 스피커",
     "h": "80 W / 160 W · 4-16Ω / 70V 100V",
-    "p": 26,
     "a": "058-hsc-80.webp",
     "b": "058-hsc-80-spec.webp"
   },
@@ -526,8 +468,7 @@ const catalogProducts = [
     "m": "PLA-6",
     "c": "라인어레이",
     "k": "라인어레이 스피커",
-    "h": "300 W · 16 Ω",
-    "p": 2,
+    "h": "6.5인치 x2 · 300 W · 16 Ω",
     "a": "059-pla-6.webp",
     "b": "059-pla-6-spec.webp"
   },
@@ -536,7 +477,6 @@ const catalogProducts = [
     "c": "라인어레이",
     "k": "라인어레이 우퍼",
     "h": "600 W · 8 Ω",
-    "p": 2,
     "a": "060-pla-15b.webp",
     "b": "060-pla-15b-spec.webp"
   },
@@ -545,7 +485,6 @@ const catalogProducts = [
     "c": "라인어레이",
     "k": "라인어레이 스피커",
     "h": "300 W · 16 Ω",
-    "p": 3,
     "a": "061-ela-6.webp",
     "b": "061-ela-6-spec.webp"
   },
@@ -554,7 +493,6 @@ const catalogProducts = [
     "c": "라인어레이",
     "k": "라인어레이 우퍼",
     "h": "600 W · 8 Ω",
-    "p": 3,
     "a": "062-ela-15b.webp",
     "b": "062-ela-15b-spec.webp"
   },
@@ -563,7 +501,6 @@ const catalogProducts = [
     "c": "라인어레이",
     "k": "라인어레이 스피커 · 조합 사진",
     "h": "450 W · 8 Ω",
-    "p": 4,
     "a": "063-ala-5.webp",
     "b": "063-ala-5-spec.webp"
   },
@@ -572,7 +509,6 @@ const catalogProducts = [
     "c": "라인어레이",
     "k": "라인어레이 우퍼 · 조합 사진",
     "h": "400 W · 8 Ω",
-    "p": 4,
     "a": "064-ala-12b.webp",
     "b": "064-ala-12b-spec.webp"
   },
@@ -581,7 +517,6 @@ const catalogProducts = [
     "c": "라인어레이",
     "k": "라인어레이 스피커",
     "h": "Passive 300 W · 16 Ω",
-    "p": 5,
     "a": "065-la-6f.webp",
     "b": "065-la-6f-spec.webp"
   },
@@ -590,7 +525,6 @@ const catalogProducts = [
     "c": "라인어레이",
     "k": "라인어레이 스피커",
     "h": "Passive 600 W · 16 Ω",
-    "p": 5,
     "a": "066-la-8f.webp",
     "b": "066-la-8f-spec.webp"
   },
@@ -599,7 +533,6 @@ const catalogProducts = [
     "c": "라인어레이",
     "k": "라인어레이 스피커",
     "h": "Passive 300 W · 16 Ω",
-    "p": 5,
     "a": "067-dla-6.webp",
     "b": "067-dla-6-spec.webp"
   },
@@ -608,7 +541,6 @@ const catalogProducts = [
     "c": "라인어레이",
     "k": "라인어레이 우퍼",
     "h": "800 W · 8 Ω",
-    "p": 6,
     "a": "068-la-6bf.webp",
     "b": "068-la-6bf-spec.webp"
   },
@@ -617,7 +549,6 @@ const catalogProducts = [
     "c": "라인어레이",
     "k": "라인어레이 우퍼",
     "h": "800 W · 8 Ω",
-    "p": 6,
     "a": "069-la-8bf.webp",
     "b": "069-la-8bf-spec.webp"
   },
@@ -626,7 +557,6 @@ const catalogProducts = [
     "c": "라인어레이",
     "k": "라인어레이 우퍼",
     "h": "600 W · 8 Ω",
-    "p": 6,
     "a": "070-dla-15b.webp",
     "b": "070-dla-15b-spec.webp"
   },
@@ -635,7 +565,6 @@ const catalogProducts = [
     "c": "앰프",
     "k": "파워 앰프",
     "h": "2채널 · 8Ω 300 W",
-    "p": 27,
     "a": "071-g-300.webp",
     "b": "071-g-300-spec.webp"
   },
@@ -644,7 +573,6 @@ const catalogProducts = [
     "c": "앰프",
     "k": "파워 앰프",
     "h": "2채널 · 8Ω 600 W",
-    "p": 27,
     "a": "072-g-600.webp",
     "b": "072-g-600-spec.webp"
   },
@@ -653,7 +581,6 @@ const catalogProducts = [
     "c": "앰프",
     "k": "파워 앰프",
     "h": "2채널 · 8Ω 800 W",
-    "p": 27,
     "a": "073-g-800.webp",
     "b": "073-g-800-spec.webp"
   },
@@ -662,7 +589,6 @@ const catalogProducts = [
     "c": "앰프",
     "k": "파워 앰프",
     "h": "4채널 · 8Ω 1,300 W × 4",
-    "p": 27,
     "a": "074-g-1200.webp",
     "b": "074-g-1200-spec.webp"
   },
@@ -671,7 +597,6 @@ const catalogProducts = [
     "c": "앰프",
     "k": "파워 앰프",
     "h": "2채널 · 8Ω 300 W",
-    "p": 28,
     "a": "075-k-300.webp",
     "b": "075-k-300-spec.webp"
   },
@@ -680,7 +605,6 @@ const catalogProducts = [
     "c": "앰프",
     "k": "파워 앰프",
     "h": "2채널 · 8Ω 600 W",
-    "p": 28,
     "a": "076-k-600.webp",
     "b": "076-k-600-spec.webp"
   },
@@ -689,7 +613,6 @@ const catalogProducts = [
     "c": "앰프",
     "k": "파워 앰프",
     "h": "2채널 · 8Ω 800 W",
-    "p": 28,
     "a": "077-k-900.webp",
     "b": "077-k-900-spec.webp"
   },
@@ -698,7 +621,6 @@ const catalogProducts = [
     "c": "앰프",
     "k": "파워 앰프",
     "h": "2채널 · 8Ω 1200 W",
-    "p": 29,
     "a": "078-k-1200.webp",
     "b": "078-k-1200-spec.webp"
   },
@@ -707,7 +629,6 @@ const catalogProducts = [
     "c": "앰프",
     "k": "파워 앰프",
     "h": "4채널 · 8Ω 1300 W",
-    "p": 30,
     "a": "079-cd-8000.webp",
     "b": "079-cd-8000-spec.webp"
   },
@@ -716,7 +637,6 @@ const catalogProducts = [
     "c": "프로세서",
     "k": "마이크 프로세서",
     "h": "32 kHz",
-    "p": 31,
     "a": "080-d-210.webp",
     "b": "080-d-210-spec.webp"
   },
@@ -725,7 +645,6 @@ const catalogProducts = [
     "c": "프로세서",
     "k": "디지털 신호 처리기",
     "h": "2입력 · 6출력",
-    "p": 32,
     "a": "081-d2600f.webp",
     "b": "081-d2600f-spec.webp"
   },
@@ -734,7 +653,6 @@ const catalogProducts = [
     "c": "프로세서",
     "k": "디지털 신호 처리기",
     "h": "4입력 · 8출력",
-    "p": 32,
     "a": "082-d4800.webp",
     "b": "082-d4800-spec.webp"
   },
@@ -743,7 +661,6 @@ const catalogProducts = [
     "c": "프로세서",
     "k": "디지털 신호 처리기",
     "h": "2입력 · 4출력",
-    "p": 32,
     "a": "083-dsp240.webp",
     "b": "083-dsp240-spec.webp"
   },
@@ -752,7 +669,6 @@ const catalogProducts = [
     "c": "프로세서",
     "k": "디지털 신호 처리기",
     "h": "2입력 · 6출력",
-    "p": 33,
     "a": "084-dsp260.webp",
     "b": "084-dsp260-spec.webp"
   },
@@ -761,7 +677,6 @@ const catalogProducts = [
     "c": "프로세서",
     "k": "디지털 신호 처리기",
     "h": "3입력 · 6출력",
-    "p": 33,
     "a": "085-dsp360.webp",
     "b": "085-dsp360-spec.webp"
   },
@@ -770,7 +685,6 @@ const catalogProducts = [
     "c": "프로세서",
     "k": "디지털 신호 처리기",
     "h": "4입력 · 8출력",
-    "p": 33,
     "a": "086-dsp480.webp",
     "b": "086-dsp480-spec.webp"
   },
@@ -779,7 +693,6 @@ const catalogProducts = [
     "c": "프로세서",
     "k": "디지털 신호 처리기",
     "h": "3입력 · 6출력",
-    "p": 34,
     "a": "087-d360.webp",
     "b": "087-d360-spec.webp"
   },
@@ -788,7 +701,6 @@ const catalogProducts = [
     "c": "프로세서",
     "k": "디지털 신호 처리기",
     "h": "4입력 · 8출력",
-    "p": 34,
     "a": "088-d480.webp",
     "b": "088-d480-spec.webp"
   },
@@ -797,7 +709,6 @@ const catalogProducts = [
     "c": "마이크",
     "k": "다이내믹 마이크",
     "h": "핸드형 · 50 Hz~16 kHz",
-    "p": 35,
     "a": "089-hmd-48.webp",
     "b": "089-hmd-48-spec.webp"
   },
@@ -806,7 +717,6 @@ const catalogProducts = [
     "c": "마이크",
     "k": "다이내믹 마이크",
     "h": "핸드형 · 50 Hz~18 kHz",
-    "p": 35,
     "a": "090-hmd-58.webp",
     "b": "090-hmd-58-spec.webp"
   },
@@ -815,7 +725,6 @@ const catalogProducts = [
     "c": "마이크",
     "k": "구즈넥 마이크",
     "h": "구즈넥형",
-    "p": 35,
     "a": "091-hmg-591.webp",
     "b": "091-hmg-591-spec.webp"
   },
@@ -824,7 +733,6 @@ const catalogProducts = [
     "c": "마이크",
     "k": "구즈넥 베이스",
     "h": "마이크 받침대",
-    "p": 35,
     "a": "092-bd-10.webp",
     "b": "092-bd-10-spec.webp"
   },
@@ -833,7 +741,6 @@ const catalogProducts = [
     "c": "브라켓",
     "k": "라인어레이 프레임",
     "h": "시리즈 전용",
-    "p": 2,
     "a": "093-pla-6b.webp",
     "b": "093-pla-6b-spec.webp"
   },
@@ -842,7 +749,6 @@ const catalogProducts = [
     "c": "브라켓",
     "k": "라인어레이 프레임",
     "h": "시리즈 전용",
-    "p": 3,
     "a": "094-ela-6b.webp",
     "b": "094-ela-6b-spec.webp"
   },
@@ -851,7 +757,6 @@ const catalogProducts = [
     "c": "브라켓",
     "k": "라인어레이 프레임",
     "h": "시리즈 전용",
-    "p": 4,
     "a": "095-ala-5b.webp",
     "b": "095-ala-5b-spec.webp"
   },
@@ -860,7 +765,6 @@ const catalogProducts = [
     "c": "브라켓",
     "k": "라인어레이 프레임",
     "h": "시리즈 전용",
-    "p": 6,
     "a": "096-hbr-la.webp",
     "b": "096-hbr-la-spec.webp"
   },
@@ -869,7 +773,6 @@ const catalogProducts = [
     "c": "브라켓",
     "k": "설치 브라켓",
     "h": "벽부형 T 범퍼",
-    "p": 36,
     "a": "097-hbr-lat.webp",
     "b": "097-hbr-lat-spec.webp"
   },
@@ -878,7 +781,6 @@ const catalogProducts = [
     "c": "브라켓",
     "k": "설치 브라켓",
     "h": "ㄱ자형 벽부 범퍼",
-    "p": 36,
     "a": "098-hbr-latk.webp",
     "b": "098-hbr-latk-spec.webp"
   },
@@ -887,7 +789,6 @@ const catalogProducts = [
     "c": "브라켓",
     "k": "설치 브라켓",
     "h": "전용 ㄷ 브라켓",
-    "p": 37,
     "a": "099-hsb-8.webp",
     "b": "099-hsb-8-spec.webp"
   },
@@ -896,7 +797,6 @@ const catalogProducts = [
     "c": "브라켓",
     "k": "설치 브라켓",
     "h": "전용 ㄷ 브라켓",
-    "p": 38,
     "a": "100-hbb-10bk.webp",
     "b": "100-hbb-10bk-spec.webp"
   },
@@ -905,7 +805,6 @@ const catalogProducts = [
     "c": "브라켓",
     "k": "설치 브라켓",
     "h": "전용 ㄷ 브라켓",
-    "p": 39,
     "a": "101-pb-6.webp",
     "b": "101-pb-6-spec.webp"
   },
@@ -914,7 +813,6 @@ const catalogProducts = [
     "c": "브라켓",
     "k": "설치 브라켓",
     "h": "전용 ㄷ 브라켓",
-    "p": 39,
     "a": "102-pb-8.webp",
     "b": "102-pb-8-spec.webp"
   },
@@ -923,7 +821,6 @@ const catalogProducts = [
     "c": "브라켓",
     "k": "설치 브라켓",
     "h": "전용 ㄷ 브라켓",
-    "p": 39,
     "a": "103-pb-10.webp",
     "b": "103-pb-10-spec.webp"
   },
@@ -932,7 +829,6 @@ const catalogProducts = [
     "c": "브라켓",
     "k": "설치 브라켓",
     "h": "전용 ㄷ 브라켓",
-    "p": 40,
     "a": "104-hlb-4.webp",
     "b": "104-hlb-4-spec.webp"
   },
@@ -941,7 +837,6 @@ const catalogProducts = [
     "c": "브라켓",
     "k": "설치 브라켓",
     "h": "전용 ㄷ 브라켓",
-    "p": 40,
     "a": "105-hlb-6.webp",
     "b": "105-hlb-6-spec.webp"
   },
@@ -950,7 +845,6 @@ const catalogProducts = [
     "c": "브라켓",
     "k": "설치 브라켓",
     "h": "전용 ㄷ 브라켓",
-    "p": 40,
     "a": "106-hlb-8.webp",
     "b": "106-hlb-8-spec.webp"
   },
@@ -959,7 +853,6 @@ const catalogProducts = [
     "c": "브라켓",
     "k": "설치 브라켓",
     "h": "전용 ㄷ 브라켓",
-    "p": 41,
     "a": "107-hlb-34.webp",
     "b": "107-hlb-34-spec.webp"
   },
@@ -968,7 +861,6 @@ const catalogProducts = [
     "c": "브라켓",
     "k": "설치 브라켓",
     "h": "전용 ㄷ 브라켓",
-    "p": 41,
     "a": "108-hlb-38.webp",
     "b": "108-hlb-38-spec.webp"
   },
@@ -977,7 +869,6 @@ const catalogProducts = [
     "c": "브라켓",
     "k": "설치 브라켓",
     "h": "전용 ㄷ 브라켓",
-    "p": 41,
     "a": "109-hlb-44.webp",
     "b": "109-hlb-44-spec.webp"
   },
@@ -986,7 +877,6 @@ const catalogProducts = [
     "c": "브라켓",
     "k": "설치 브라켓",
     "h": "전용 벽부형",
-    "p": 42,
     "a": "110-hl-3844bk.webp",
     "b": "110-hl-3844bk-spec.webp"
   },
@@ -995,7 +885,6 @@ const catalogProducts = [
     "c": "브라켓",
     "k": "설치 브라켓",
     "h": "전용 홀컵용",
-    "p": 42,
     "a": "111-hl-3844bh.webp",
     "b": "111-hl-3844bh-spec.webp"
   },
@@ -1004,7 +893,6 @@ const catalogProducts = [
     "c": "브라켓",
     "k": "설치 브라켓",
     "h": "홀컵용",
-    "p": 42,
     "a": "112-hs-hlbk.webp",
     "b": "112-hs-hlbk-spec.webp"
   },
@@ -1013,7 +901,6 @@ const catalogProducts = [
     "c": "케이블",
     "k": "마이크 케이블",
     "h": "2심 · 외경 6 mm",
-    "p": 43,
     "a": "113-km-233.webp",
     "b": "113-km-233-spec.webp"
   },
@@ -1022,7 +909,6 @@ const catalogProducts = [
     "c": "케이블",
     "k": "스피커 케이블",
     "h": "2심 · 1.5 ㎟",
-    "p": 43,
     "a": "114-ks-215s.webp",
     "b": "114-ks-215s-spec.webp"
   },
@@ -1031,7 +917,6 @@ const catalogProducts = [
     "c": "케이블",
     "k": "스피커 케이블",
     "h": "2심 · 2.5 ㎟",
-    "p": 43,
     "a": "115-ks-225s.webp",
     "b": "115-ks-225s-spec.webp"
   },
@@ -1040,7 +925,6 @@ const catalogProducts = [
     "c": "케이블",
     "k": "스피커 케이블",
     "h": "2C × 1.5 mm",
-    "p": 43,
     "a": "116-ks215a.webp",
     "b": "116-ks215a-spec.webp"
   },
@@ -1049,7 +933,6 @@ const catalogProducts = [
     "c": "케이블",
     "k": "스피커 케이블",
     "h": "2C × 2.5 mm",
-    "p": 43,
     "a": "117-ks225a.webp",
     "b": "117-ks225a-spec.webp"
   },
@@ -1058,7 +941,6 @@ const catalogProducts = [
     "c": "케이블",
     "k": "스피커 케이블",
     "h": "4C × 2.5 mm",
-    "p": 43,
     "a": "118-ks425a.webp",
     "b": "118-ks425a-spec.webp"
   },
@@ -1067,7 +949,6 @@ const catalogProducts = [
     "c": "케이블",
     "k": "스피커 케이블",
     "h": "50심 × 2",
-    "p": 43,
     "a": "119-ks-50.webp",
     "b": "119-ks-50-spec.webp"
   },
@@ -1076,7 +957,6 @@ const catalogProducts = [
     "c": "케이블",
     "k": "스피커 케이블",
     "h": "80심 × 2",
-    "p": 43,
     "a": "120-ks-80.webp",
     "b": "120-ks-80-spec.webp"
   },
@@ -1085,7 +965,6 @@ const catalogProducts = [
     "c": "케이블",
     "k": "HDMI 케이블",
     "h": "4K · 3 / 5 / 10 m",
-    "p": 43,
     "a": "121-hdmi-rh-268.webp",
     "b": "121-hdmi-rh-268-spec.webp"
   },
@@ -1094,7 +973,6 @@ const catalogProducts = [
     "c": "케이블",
     "k": "HDMI 케이블",
     "h": "HDMI to USB-C",
-    "p": 43,
     "a": "122-hdmi-cable.webp",
     "b": "122-hdmi-cable-spec.webp"
   },
@@ -1103,7 +981,6 @@ const catalogProducts = [
     "c": "케이블",
     "k": "HDMI 케이블",
     "h": "4K 광섬유 · 15~150 m",
-    "p": 43,
     "a": "123-hdmi-rh-332.webp",
     "b": "123-hdmi-rh-332-spec.webp"
   },
@@ -1111,8 +988,7 @@ const catalogProducts = [
     "m": "55 MONO ㄱ자",
     "c": "커넥터",
     "k": "케이블 커넥터",
-    "h": "원본 1행 1열",
-    "p": 44,
+    "h": "",
     "a": "124-55-mono.webp",
     "b": ""
   },
@@ -1120,8 +996,7 @@ const catalogProducts = [
     "m": "55 MONO ①",
     "c": "커넥터",
     "k": "케이블 커넥터",
-    "h": "원본 1행 2열",
-    "p": 44,
+    "h": "",
     "a": "125-55-mono.webp",
     "b": ""
   },
@@ -1129,8 +1004,7 @@ const catalogProducts = [
     "m": "55 MONO ②",
     "c": "커넥터",
     "k": "케이블 커넥터",
-    "h": "원본 1행 3열",
-    "p": 44,
+    "h": "",
     "a": "126-55-mono.webp",
     "b": ""
   },
@@ -1138,8 +1012,7 @@ const catalogProducts = [
     "m": "55 MONO ③",
     "c": "커넥터",
     "k": "케이블 커넥터",
-    "h": "원본 1행 4열",
-    "p": 44,
+    "h": "",
     "a": "127-55-mono.webp",
     "b": ""
   },
@@ -1147,8 +1020,7 @@ const catalogProducts = [
     "m": "55 MONO 고급형",
     "c": "커넥터",
     "k": "케이블 커넥터",
-    "h": "원본 2행 1열",
-    "p": 44,
+    "h": "",
     "a": "128-55-mono.webp",
     "b": ""
   },
@@ -1156,8 +1028,7 @@ const catalogProducts = [
     "m": "55 STEREO",
     "c": "커넥터",
     "k": "케이블 커넥터",
-    "h": "원본 2행 2열",
-    "p": 44,
+    "h": "",
     "a": "129-55-stereo.webp",
     "b": ""
   },
@@ -1165,8 +1036,7 @@ const catalogProducts = [
     "m": "3.5 STEREO",
     "c": "커넥터",
     "k": "케이블 커넥터",
-    "h": "원본 2행 3열",
-    "p": 44,
+    "h": "",
     "a": "130-3-5-stereo.webp",
     "b": ""
   },
@@ -1174,8 +1044,7 @@ const catalogProducts = [
     "m": "RCA",
     "c": "커넥터",
     "k": "케이블 커넥터",
-    "h": "원본 2행 4열",
-    "p": 44,
+    "h": "",
     "a": "131-rca.webp",
     "b": ""
   },
@@ -1183,8 +1052,7 @@ const catalogProducts = [
     "m": "XLR 수",
     "c": "커넥터",
     "k": "케이블 커넥터",
-    "h": "원본 3행 1열",
-    "p": 44,
+    "h": "",
     "a": "132-xlr.webp",
     "b": ""
   },
@@ -1192,8 +1060,7 @@ const catalogProducts = [
     "m": "XLR 암",
     "c": "커넥터",
     "k": "케이블 커넥터",
-    "h": "원본 3행 2열",
-    "p": 44,
+    "h": "",
     "a": "133-xlr.webp",
     "b": ""
   },
@@ -1201,8 +1068,7 @@ const catalogProducts = [
     "m": "SPEAKON",
     "c": "커넥터",
     "k": "케이블 커넥터",
-    "h": "원본 3행 3열",
-    "p": 44,
+    "h": "",
     "a": "134-speakon.webp",
     "b": ""
   },
@@ -1210,8 +1076,7 @@ const catalogProducts = [
     "m": "SPEAKON 고급형",
     "c": "커넥터",
     "k": "케이블 커넥터",
-    "h": "원본 3행 4열",
-    "p": 44,
+    "h": "",
     "a": "135-speakon.webp",
     "b": ""
   },
@@ -1219,8 +1084,7 @@ const catalogProducts = [
     "m": "POWERCON 입력",
     "c": "커넥터",
     "k": "케이블 커넥터",
-    "h": "원본 4행 1열",
-    "p": 44,
+    "h": "",
     "a": "136-powercon.webp",
     "b": ""
   },
@@ -1228,8 +1092,7 @@ const catalogProducts = [
     "m": "POWERCON 출력",
     "c": "커넥터",
     "k": "케이블 커넥터",
-    "h": "원본 4행 2열",
-    "p": 44,
+    "h": "",
     "a": "137-powercon.webp",
     "b": ""
   },
@@ -1237,8 +1100,7 @@ const catalogProducts = [
     "m": "ETHERCON",
     "c": "커넥터",
     "k": "케이블 커넥터",
-    "h": "원본 4행 3열",
-    "p": 44,
+    "h": "",
     "a": "138-ethercon.webp",
     "b": ""
   },
@@ -1246,8 +1108,7 @@ const catalogProducts = [
     "m": "XLR 섀시용 수",
     "c": "커넥터",
     "k": "섀시용 커넥터",
-    "h": "원본 4행 4열",
-    "p": 44,
+    "h": "",
     "a": "139-xlr.webp",
     "b": ""
   },
@@ -1255,8 +1116,7 @@ const catalogProducts = [
     "m": "XLR 섀시용 암",
     "c": "커넥터",
     "k": "섀시용 커넥터",
-    "h": "원본 5행 1열",
-    "p": 44,
+    "h": "",
     "a": "140-xlr.webp",
     "b": ""
   },
@@ -1264,8 +1124,7 @@ const catalogProducts = [
     "m": "SPEAKON 섀시용",
     "c": "커넥터",
     "k": "섀시용 커넥터",
-    "h": "원본 5행 2열",
-    "p": 44,
+    "h": "",
     "a": "141-speakon.webp",
     "b": ""
   },
@@ -1273,8 +1132,7 @@ const catalogProducts = [
     "m": "HDMI 섀시용",
     "c": "커넥터",
     "k": "섀시용 커넥터",
-    "h": "원본 5행 3열",
-    "p": 44,
+    "h": "",
     "a": "142-hdmi.webp",
     "b": ""
   },
@@ -1282,8 +1140,7 @@ const catalogProducts = [
     "m": "LAN 섀시용",
     "c": "커넥터",
     "k": "섀시용 커넥터",
-    "h": "원본 5행 4열",
-    "p": 44,
+    "h": "",
     "a": "143-lan.webp",
     "b": ""
   },
@@ -1291,8 +1148,7 @@ const catalogProducts = [
     "m": "POWERCON 입력 섀시용",
     "c": "커넥터",
     "k": "섀시용 커넥터",
-    "h": "원본 6행 1열",
-    "p": 44,
+    "h": "",
     "a": "144-powercon.webp",
     "b": ""
   },
@@ -1300,8 +1156,7 @@ const catalogProducts = [
     "m": "POWERCON 출력 섀시용",
     "c": "커넥터",
     "k": "섀시용 커넥터",
-    "h": "원본 6행 2열",
-    "p": 44,
+    "h": "",
     "a": "145-powercon.webp",
     "b": ""
   }

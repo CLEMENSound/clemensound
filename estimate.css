@@ -7,7 +7,13 @@
 #estimate p:not(.eyebrow) { font-size:14px; line-height:1.7; color:var(--muted); margin:8px 0 16px }
 #estimate-service { display:block; width:100%; font:inherit; background:var(--panel-2); border:1px solid var(--gold); padding:15px 10px; border-radius:10px; color:var(--text); margin:14px 0 10px; text-overflow:ellipsis }
 .estimate-row, #estimate-options label { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 0; font-size:15px }
+#estimate-options { display:flex; flex-direction:column }
 #estimate-options > div { border-bottom:1px solid var(--line) }
+#estimate-options > div[hidden] { display:none }
+#estimate-options > .option-active { order:-1; border-bottom-color:var(--gold) }
+#option-item-field { margin-top:14px }
+#estimate #option-item-field label { font-size:14px; color:var(--white-soft) }
+#estimate-options > div > span, #estimate-options label span { overflow-wrap:anywhere }
 #estimate label:has(input) { cursor:pointer; min-height:48px }
 #estimate input { accent-color:var(--gold); width:18px; height:18px; margin:0 }
 #estimate small { display:block; color:var(--muted); font-size:13px; margin-top:4px }
@@ -18,6 +24,8 @@
 #estimate button { color:var(--gold); cursor:pointer; background:transparent; border:1px solid var(--line); border-radius:9px; padding:8px 12px; font:inherit; font-size:14px }
 #estimate button:hover:not(:disabled), #estimate label:has(:checked) { color:var(--gold); border-color:var(--gold) }
 .estimate-counter { display:flex; align-items:center; text-align:center }
+#estimate .estimate-counter .option-remove { width:auto; margin-left:10px; font-size:14px; padding:8px 10px }
+#estimate .option-remove[hidden] { display:none }
 .estimate-counter output { min-width:64px }
 #estimate .estimate-counter button { width:42px; height:42px; background:var(--panel-2); font-size:19px }
 #estimate button:disabled { opacity:.35; cursor:default }
@@ -80,6 +88,10 @@
 #estimate #estimate-description { color:var(--white-soft); margin:8px 0 0; white-space:pre-line; overflow-wrap:anywhere }
 #estimate-tags:not(:empty) { display:flex; flex-wrap:wrap; gap:6px; margin-top:16px }
 #estimate-tags span { padding:5px 9px; border-radius:6px; background:rgba(255,255,255,.06); font-size:13px; color:var(--white-soft) }
+.mic-split { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:14px }
+#estimate .mic-split label[for] { font-size:14px; color:var(--white-soft) }
+#estimate .mic-split select { margin-top:6px }
+#estimate-options .estimate-row button { flex-shrink:0 }
 #estimate-kit { margin-top:18px; padding-top:16px; border-top:1px solid var(--line); font-size:15px }
 #estimate-kit dl { margin:12px 0 0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px }
 #estimate-kit dl div { padding:12px 14px; border:1px solid var(--line); border-radius:10px; background:rgba(0,0,0,.22); overflow-wrap:anywhere }
@@ -125,19 +137,24 @@
   border:1px solid var(--line);
   border-radius:14px;
 }
-.estimate-policy strong { color:var(--gold); font-size:17px }
-#estimate .estimate-policy p:last-child { margin:14px 0 0 }
-#estimate-venues label, #estimate-shifts > div > label {
-  display:grid;
-  grid-template-columns:auto minmax(0,1fr) auto;
-  gap:10px;
-  align-items:center;
-  padding:14px 0;
-  font-size:15px;
-  border-top:1px solid var(--line);
+#estimate .estimate-policy label[for], .estimate-policy summary {
+  display:block; margin:0; color:var(--gold); font-size:16px; font-weight:700;
 }
+.estimate-policy summary { display:list-item; cursor:pointer }
+#estimate .estimate-policy select {
+  display:block; width:100%; min-width:0; margin:10px 0 0; padding:12px;
+  font:inherit; font-size:16px; color:var(--text); background:var(--panel-2);
+  border:1px solid var(--line); border-radius:9px; text-overflow:ellipsis; cursor:pointer;
+}
+#venue-indoor:not([hidden]) { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 180px),1fr)); gap:12px }
+#venue-indoor, #venue-outdoor, #power-source-field { margin-top:14px }
+#estimate :is(#estimate-outdoor div, #power-source-field) label[for] { color:var(--white-soft); font-size:14px }
+#venue-policy:empty { display:none }
+#estimate #venue-policy:not(:empty) { margin-top:12px; color:var(--gold); font-size:14px; font-weight:600 }
+.estimate-policy select:focus-visible { outline:2px solid var(--gold); outline-offset:2px }
+#estimate .estimate-policy small { margin-top:8px; line-height:1.6 }
 .estimate-policy b { font-size:14px; color:var(--gold) }
-.estimate-labor { padding:0 0 16px; font-size:14px }
+.estimate-labor { margin-top:14px; padding-top:12px; border-top:1px solid var(--line); font-size:14px }
 #estimate .estimate-labor input {
   display:block; width:100%; height:44px; margin:8px 0;
   padding:8px 12px; background:var(--panel-2); color:var(--text);
@@ -145,11 +162,6 @@
 }
 #estimate .estimate-labor small { line-height:1.6 }
 #estimate-result .estimate-row span { overflow-wrap:anywhere }
-@media(max-width:480px) {
-  #estimate-venues label, #estimate-shifts > div > label { grid-template-columns:auto minmax(0,1fr); gap:6px 10px }
-  .estimate-policy b { grid-column:2 }
-}
-
 .estimate-duration { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; max-width:340px }
 .estimate-duration label { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:8px; white-space:nowrap }
 #estimate .estimate-duration input { min-width:0; width:100%; text-align:right }
@@ -199,6 +211,9 @@
 @media print { .estimate-tabs { display:none } }
 
 #estimate-travel { padding:12px 0 16px; border-top:1px solid var(--line); font-size:14px }
+#estimate-travel { scroll-margin-block:calc(var(--header-height) + 20px) 80px }
+#estimate #survey-guide[hidden] { display:none }
+#estimate #survey-guide { margin:10px 0; padding:10px 12px; color:var(--gold); background:var(--panel-2); border-left:2px solid var(--gold) }
 #estimate-travel strong { font-size:16px }
 #estimate-travel small { line-height:1.55 }
 .trip-entry { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px; margin:10px 0 6px }
@@ -215,15 +230,6 @@
 
 #estimate #trip-address { cursor:pointer; caret-color:transparent; text-overflow:ellipsis }
 
-#estimate-power label {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  padding:13px 0;
-  border-top:1px solid var(--line);
-  font-size:15px;
-  line-height:1.5;
-}
 #estimate-result p { white-space:pre-line }
 
 .estimate-crew-heading { display:flex; align-items:center; flex-wrap:wrap; gap:8px 14px }

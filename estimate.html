@@ -25,7 +25,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css?v=record-gallery" />
-    <link rel="stylesheet" href="estimate.css?v=support-1" />
+    <link rel="stylesheet" href="estimate.css?v=option-remove-1" />
     <script src="https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js" defer></script>
   </head>
   <body data-page="price">
@@ -72,6 +72,15 @@
                         <strong id="estimate-heading"></strong>
                         <dl></dl>
                       </div>
+                      <section id="included-mics" class="estimate-policy" hidden>
+                        <strong id="mic-title"></strong>
+                        <small id="mic-capacity"></small>
+                        <small>한쪽 수량을 바꾸면 나머지 수량은 자동으로 맞춰집니다. 기본 구성 변경은 무료입니다.</small>
+                        <div class="mic-split">
+                          <div><label for="mic-hand">핸드마이크</label><select id="mic-hand"></select></div>
+                          <div><label for="mic-pin">핀마이크</label><select id="mic-pin"></select></div>
+                        </div>
+                      </section>
                       <div id="estimate-tags" aria-label="추천 행사"></div>
                       <p id="estimate-note" hidden></p>
                     </div>
@@ -79,32 +88,86 @@
                 </div>
                 <div id="step-panel-1" role="tabpanel" aria-labelledby="step-tab-1" hidden>
                   <h3>추가 옵션 항목 선택</h3>
-                  <p>기본 구성에 포함된 수량을 제외하고 추가할 만큼만 선택해 주세요.</p>
-                  <p id="estimate-base-time"></p>
+                  <p>장비는 필요한 수량을 선택해 주세요. 노래방 시스템은 선택 즉시 추가되며, 사전 현장 답사를 선택하면 출장비 계산으로 이동합니다.</p>
+                  <div class="estimate-policy option-picker">
+                    <label for="option-category">옵션 분류</label>
+                    <select id="option-category"><option value="">분류 선택</option></select>
+                    <div id="option-item-field" hidden>
+                      <label for="option-item">세부 항목</label>
+                      <select id="option-item"></select>
+                    </div>
+                  </div>
+                  <p id="estimate-base-time" hidden></p>
                   <div id="estimate-options"></div>
                 </div>
                 <div id="step-panel-2" role="tabpanel" aria-labelledby="step-tab-2" hidden>
                   <h3>작업 시간 및 현장 조건</h3>
+
+                  <section class="estimate-policy" id="estimate-outdoor">
+                    <label for="estimate-venues">현장 조건 및 장비 반입</label>
+                    <select id="estimate-venues" aria-describedby="venue-policy">
+                      <option value="">장소를 선택해 주세요</option>
+                      <option value="indoor">실내</option>
+                      <option value="outdoor">실외</option>
+                    </select>
+                    <div id="venue-indoor" hidden>
+                      <div>
+                        <label for="venue-floor">행사장 층수</label>
+                        <select id="venue-floor">
+                          <option value="">층수 선택</option>
+                          <option value="ground">1층</option>
+                          <option value="basement">지하</option>
+                          <option value="upper">2층 이상</option>
+                        </select>
+                      </div>
+                      <div id="venue-lift-field" hidden>
+                        <label for="venue-lift">엘리베이터</label>
+                        <select id="venue-lift">
+                          <option value="">이용 여부 선택</option>
+                          <option value="lift">가능</option>
+                          <option value="stairs">불가능</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div id="venue-outdoor" hidden>
+                      <label for="venue-type">야외 유형</label>
+                      <select id="venue-type"><option value="">야외 유형 선택</option></select>
+                    </div>
+                    <small id="venue-policy" aria-live="polite"></small>
+                  </section>
                   <section class="estimate-policy">
+                    <label for="estimate-power">전원 사용 환경</label>
+                    <select id="estimate-power" aria-describedby="power-policy">
+                      <option value="available">사용 가능</option>
+                      <option value="unavailable">사용 불가</option>
+                      <option value="unknown" selected>미확인</option>
+                    </select>
+                    <div id="power-source-field" hidden>
+                      <label for="power-source">사용 가능한 전원 종류</label>
+                      <select id="power-source" aria-describedby="power-policy">
+                        <option value="">전원 종류 선택</option>
+                        <option value="panel">배전반</option>
+                        <option value="outlet">벽전기(벽면 콘센트)</option>
+                        <option value="both">둘 다 사용 가능</option>
+                      </select>
+                    </div>
+                    <small id="power-policy" aria-live="polite"></small>
+                  </section>
+								<section class="estimate-policy">
                     <div class="estimate-crew-heading">
-                      <strong>조조·심야 작업</strong>
+                      <label for="estimate-shift">조조·심야 작업</label>
                       <span id="estimate-crew"></span>
                     </div>
-                    <p>조조·심야에 진행하는 설치, 운영, 철수, 운송 시간을 시간대별로 입력해 주세요. <span id="estimate-labor-basis"></span></p>
+                    <select id="estimate-shift" aria-describedby="estimate-labor-basis"></select>
                     <div id="estimate-shifts"></div>
-                    <p>기존 대여 기간 내 장비 이용료에는 시간대 할증이 없습니다.<br> 전날 설치나 익일 철수에 따른 인건비, 대여 연장료와 추가 차량 운행비는 별도로 산정합니다.</p>
+                    <small id="estimate-labor-basis"></small>
                   </section>
-                  <section class="estimate-policy" id="estimate-outdoor">
-                    <strong>현장 조건 및 장비 반입</strong>
-                    <p id="venue-policy"></p>
-                    <div id="estimate-venues" role="radiogroup" aria-label="공연 환경"></div>
-                    <p>장거리 배선, 방수시설 및 특수 설비는 별도 견적으로 안내합니다.</p>
-                  </section>
-                  <section class="estimate-policy">
-                    <strong>전원 사용 환경</strong>
-                    <p>행사장에서 사용을 허용한 전원 종류를 선택해 주세요. 필요한 전력과 연결 조건은 상담 시 확인합니다.</p>
-                    <div id="estimate-power" role="radiogroup" aria-label="전원 사용 환경"></div>
-                  </section>
+                  <details class="estimate-policy">
+                    <summary>할증 및 별도 비용 안내</summary>
+                    <p>설치·운영·철수·운송 중 조조와 심야에 실제로 작업한 시간만 입력해 주세요. 기존 대여 기간 내 장비 이용료에는 시간대 할증이 없습니다.</p>
+                    <p>전날 설치나 익일 철수에 따른 인건비, 대여 연장료와 추가 차량 운행비는 별도로 산정합니다.</p>
+                    <p>장거리 배선, 방수시설 및 특수 설비는 별도 견적입니다. 행사장에서 허용한 전원을 선택해 주세요. 필요한 전력과 연결 조건은 상담 시 확인합니다.</p>
+                  </details>
                 </div>
                 <div id="step-panel-3" role="tabpanel" aria-labelledby="step-tab-3" hidden>
                   <h3>별도 상담</h3>
@@ -120,6 +183,7 @@
                 <div class="estimate-row"><strong>견적 내역</strong><button type="button" id="estimate-reset">초기화</button></div>
                 <section id="estimate-travel">
                   <strong>행사장 주소 및 출장비</strong>
+                  <small id="survey-guide" role="status" hidden></small>
                   <small id="trip-rule"></small>
                   <div class="trip-entry">
                     <input id="trip-address" readonly autocomplete="off" aria-label="행사장 주소 검색" placeholder="눌러서 주소 검색">
@@ -157,8 +221,8 @@
     <div data-footer></div>
     <script src="common.js?v=record-gallery"></script>
     <script src="script.js"></script>
-    <script src="estimate-config.js?v=support-1" defer></script>
-    <script src="estimate-calculator.js?v=support-1" defer></script>
-    <script src="estimate.js?v=support-1" defer></script>
+    <script src="estimate-config.js?v=direct-options-1" defer></script>
+    <script src="estimate-calculator.js?v=wireless-1" defer></script>
+    <script src="estimate.js?v=option-remove-2" defer></script>
   </body>
 </html>

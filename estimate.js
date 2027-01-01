@@ -161,7 +161,41 @@
     summary.scrollTop = 0;
     summary.scrollIntoView({block: "nearest"});
   };
-  function addOption({ name, price, unit, stock, max, description, role, consult }) {
+  const categoryMenu = byId("option-category");
+  const itemMenu = byId("option-item");
+  const optionGroups = new Map();
+  const optionRows = [];
+  function showOptionRows() {
+    let showTime = false;
+    for (const { row, control, key } of optionRows) {
+      const active = key === itemMenu.value;
+      row.hidden = !active && !control.count();
+      row.classList.toggle("option-active", active);
+      if (!row.hidden && control.stock === "overtime") showTime = true;
+    }
+    byId("estimate-base-time").hidden = !showTime;
+  }
+  function showCategory() {
+    const entries = optionGroups.get(categoryMenu.value) || [];
+    byId("option-item-field").hidden = !entries.length;
+    itemMenu.replaceChildren(new Option("항목 선택", ""), ...entries.map(({ title, key }) => new Option(title, key)));
+    if (entries.length === 1 && !optionRows[entries[0].key].control.apply) itemMenu.selectedIndex = 1;
+    showOptionRows();
+  }
+  categoryMenu.onchange = showCategory;
+  itemMenu.onchange = () => {
+    const selected = optionRows[itemMenu.value];
+    if (selected?.control.apply) {
+      selected.control.apply();
+      itemMenu.value = "";
+      update();
+      if (selected.control.guideToTravel) {
+        byId("trip-search").focus({ preventScroll: true });
+        byId("estimate-travel").scrollIntoView({ block: "center" });
+      }
+    } else showOptionRows();
+  };
+  function addOption({ name, price, unit, stock, max, description, role, consult, category, sharedStock, applyOnSelect, guideToTravel }) {
     const row = document.createElement("div");
     let qty = 0;
     if (unit) {
@@ -181,7 +215,9 @@
         minus.setAttribute("aria-describedby", limit.id);
       }
       function setQty(value) {
-        const { base, count, available, total } = calc.quantity(current(), { name, stock, max, consult }, value);
+        const otherCount = sharedStock ? controls.reduce((sum, item) =>
+          item.sharedStock === sharedStock && item.name !== name ? sum + item.count() : sum, 0) : 0;
+        const { base, count, available, total } = calc.quantity(current(), { name, stock, max, consult }, value, otherCount);
         qty = count;
         row.querySelector("output").value = qty + unit;
         minus.disabled = qty === 0;
@@ -189,12 +225,28 @@
         if (stock || consult) {
           const countUnit = unit === "채널" ? "대" : unit;
           const prefix = stock ? `최대 ${max}${countUnit} · ` : "";
-          limit.textContent = prefix + `기본 ${base}${countUnit} + 추가 ${qty}${countUnit} = 총 ${total}${countUnit}`;
+          if (sharedStock) {
+            const remaining = max - total;
+            const status = remaining > 0 ? "추가 가능 " + remaining + "대" : "추가 불가";
+            limit.textContent = "핸드·핀 합산 최대 " + max + "대 · 기본 " + base + "대 + 추가 " +
+              (qty + otherCount) + "대 = 총 " + total + "대 · " + status;
+          } else limit.textContent = prefix + `기본 ${base}${countUnit} + 추가 ${qty}${countUnit} = 총 ${total}${countUnit}`;
         }
       }
       minus.onclick = () => { setQty(qty - 1); update(); };
       plus.onclick = () => { setQty(qty + 1); update(); };
-      controls.push({ name, price, unit, stock, max, consult, count: () => qty, sync: () => setQty(qty), reset: () => setQty(0) });
+      controls.push({ name, price, unit, stock, max, consult, sharedStock, count: () => qty, sync: () => setQty(qty), reset: () => setQty(0) });
+    } else if (applyOnSelect || guideToTravel) {
+      row.className = "estimate-row";
+      const title = document.createElement("span");
+      title.textContent = name + (guideToTravel ? " · 출장비 기준" : " · +" + won(price));
+      if (description) {
+        const hint = document.createElement("small");
+        hint.textContent = description;
+        title.append(hint);
+      }
+      row.append(title);
+      controls.push({ name, price, guideToTravel, count: () => qty, apply: () => { qty = 1; }, reset: () => { qty = 0; } });
     } else {
       const label = document.createElement("label");
       const box = document.createElement("input");
@@ -216,57 +268,86 @@
       box.onchange = update;
       controls.push({ name, price, role, count: () => Number(box.checked), reset: () => { box.checked = false; } });
     }
-    byId(price || consult ? "estimate-options" : "estimate-extras").append(row);
+    if (!price && !consult && !guideToTravel) {
+      byId("estimate-extras").append(row);
+      return;
+    }
+    const group = category?.trim() || "기타 옵션";
+    if (!optionGroups.has(group)) {
+      optionGroups.set(group, []);
+      categoryMenu.add(new Option(group, group));
+    }
+    const key = String(optionRows.length);
+    const title = name + " · " + (guideToTravel ? "출장비 계산" : consult ? "별도 상담" : won(price) + (unit ? "/" + unit : ""));
+    optionGroups.get(group).push({ title, key });
+    const control = controls[controls.length - 1];
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "option-remove";
+    remove.textContent = "삭제";
+    remove.setAttribute("aria-label", name + " 삭제");
+    remove.onclick = () => {
+      control.reset();
+      if (itemMenu.value === key) itemMenu.value = "";
+      update();
+      (byId("option-item-field").hidden ? categoryMenu : itemMenu).focus({ preventScroll: true });
+    };
+    (row.querySelector(".estimate-counter") || row).append(remove);
+    optionRows.push({ key, row, control });
+    byId("estimate-options").append(row);
   }
-  config.options.forEach(option => {
+  calc.optionChoices(config.options).forEach(option => {
     const { name, description, role } = option;
     const price = role ? config.labor.daily[role] : option.price;
     if (!name?.trim()) return;
     if (Number.isSafeInteger(price) && price > 0) addOption({ ...option, price });
-    else if (option.consult && option.unit) addOption(option);
+    else if (option.guideToTravel || (option.consult && option.unit)) addOption(option);
     else addOption({ name, description });
   });
-  const venues = config.outdoor.map((venue, i) => {
-    const label = document.createElement("label");
-    label.innerHTML = '<input type="radio" name="estimate-venue"><span></span><b></b>';
-    const radio = label.querySelector("input");
-    radio.checked = i === 0;
-    radio.onchange = update;
-    label.querySelector("span").textContent = venue.name;
-    const detail = document.createElement("small");
-    detail.textContent = venue.detail;
-    label.querySelector("span").append(detail);
-    label.querySelector("b").textContent = venue.actualCost || venue.badge || ("+" + venue.rate + "%" + (venue.minimum ? " 이상" : ""));
-    byId("estimate-venues").append(label);
-    const badge = label.querySelector("b");
-    return { venue, radio, badge, original: badge.textContent };
+  const venueSelect = byId("estimate-venues");
+  const powerSelect = byId("estimate-power");
+  const shiftSelect = byId("estimate-shift");
+  const floorSelect = byId("venue-floor");
+  const liftSelect = byId("venue-lift");
+  const outdoorSelect = byId("venue-type");
+  config.outdoor.forEach((entry, i) => outdoorSelect.add(new Option(entry.name + " · " + venueFee(entry), i)));
+  function resetVenueDetails() {
+    floorSelect.value = liftSelect.value = outdoorSelect.value = "";
+  }
+  venueSelect.onchange = () => { resetVenueDetails(); update(); };
+  floorSelect.onchange = () => { liftSelect.value = ""; update(); };
+  function selectedVenue() {
+    const indoor = venueSelect.value === "indoor";
+    const outdoor = venueSelect.value === "outdoor";
+    const floor = floorSelect.value;
+    const needsLift = indoor && (floor === "upper" || floor === "basement");
+    byId("venue-indoor").hidden = !indoor;
+    byId("venue-lift-field").hidden = !needsLift;
+    byId("venue-outdoor").hidden = !outdoor;
+    if (outdoor) return config.outdoor[outdoorSelect.value];
+    if (!indoor || !floor) return;
+    const entry = config.indoor[needsLift ? liftSelect.value : "ground"];
+    if (!entry) return;
+    const level = needsLift ? floorSelect.selectedOptions[0].text + " · " : "";
+    return { ...entry, name: "실내 · " + level + entry.name };
+  }
+  function venueFee(venue) {
+    return venue.actualCost || venue.badge || ("+" + venue.rate + "%" + (venue.minimum ? " 이상" : ""));
+  }
+  const powerSource = byId("power-source");
+  powerSelect.onchange = () => {
+    powerSource.value = "";
+    update();
+  };
+  shiftSelect.add(new Option("해당 없음", "none"));
+  config.shifts.forEach((shift, i) => {
+    shiftSelect.add(new Option(shift.name + " · 인건비 +" + shift.rate + "%", i));
   });
-  const powerOptions = config.power || [
-    { name: "전원 사용 여부 미확인" }, { name: "배전반 사용 가능" },
-    { name: "벽면 콘센트 사용 가능" }, { name: "배전반과 벽면 콘센트 모두 사용 가능" },
-    { name: "현장 전원 사용 불가", consult: "발전기" },
-  ];
-  const powerChoices = powerOptions.map((power, index) => {
-    const label = document.createElement("label");
-    const radio = document.createElement("input");
-    radio.type = "radio";
-    radio.name = "estimate-power";
-    radio.checked = index === 0;
-    radio.onchange = update;
-    const title = document.createElement("span");
-    title.textContent = power.name;
-    if (power.detail) {
-      const detail = document.createElement("small");
-      detail.textContent = power.detail;
-      title.append(detail);
-    }
-    label.append(radio, title);
-    byId("estimate-power").append(label);
-    return { power, radio };
-  });
+  shiftSelect.add(new Option("조조·심야 모두 해당", "all"));
+  for (const menu of [liftSelect, outdoorSelect, powerSource, shiftSelect]) menu.onchange = update;
   const shifts = config.shifts.map(shift => {
     const row = document.createElement("div");
-    row.innerHTML = `<label><input type="checkbox"><span></span><b>인건비 +${shift.rate}%</b></label>
+    row.innerHTML = `
       <div class="estimate-labor" hidden>
         <div class="estimate-duration">
           <label><input type="number" min="0" step="1" inputmode="numeric" placeholder="0">시간</label>
@@ -274,22 +355,18 @@
         </div>
         <small aria-live="polite"></small>
       </div>`;
-    const title = row.querySelector("span");
-    title.textContent = shift.name;
-    const detail = document.createElement("small");
-    detail.textContent = shift.detail;
-    title.append(detail);
-    const box = row.querySelector("input");
     const field = row.querySelector(".estimate-labor");
+    const title = document.createElement("b");
+    title.textContent = shift.name + " · " + shift.detail + " · +" + shift.rate + "%";
+    field.prepend(title);
     const [hours, minutes] = field.querySelectorAll("input");
     hours.max = shift.maxHours;
-    hours.setAttribute("aria-label", shift.name + " 작업 시간");
-    minutes.setAttribute("aria-label", shift.name + " 작업 분");
+    hours.setAttribute("aria-label", shift.name + " 시간");
+    minutes.setAttribute("aria-label", shift.name + " 분");
     const hint = field.querySelector("small");
-    box.onchange = update;
     field.oninput = update;
     byId("estimate-shifts").append(row);
-    return { shift, box, field, hours, minutes, hint };
+    return { shift, field, hours, minutes, hint };
   });
   function renderShifts(results) {
     shifts.forEach(({ field, hint, shift }, i) => {
@@ -305,6 +382,32 @@
         result.time + " 할증액  +" + won(result.amount) + " (부가세 별도)";
     });
   }
+  const micPanel = byId("included-mics");
+  const hand = byId("mic-hand");
+  const pin = byId("mic-pin");
+  const handCounts = new Map();
+  const wirelessStocks = new Set(config.options.filter(o => o.types && o.stock).map(o => o.stock));
+  function showIncludedMics(service, equipment) {
+    const entry = equipment.find(e => Array.isArray(e) && wirelessStocks.has(e[2]) && e[3] > 0);
+    micPanel.hidden = !entry;
+    if (!entry) return;
+    const total = entry[3];
+    byId("mic-title").textContent = "기본 무선 마이크 구성 · " + total + "대";
+    const wireless = config.options.find(option => option.stock === entry[2] && option.types);
+    byId("mic-capacity").textContent = wireless.name + " 마이크는 기본 제공분과 추가분을 포함해 핸드와 핀을 합산하여 최대 " + wireless.max + "대까지 동시에 사용할 수 있습니다.";
+    for (const menu of [hand, pin]) {
+      menu.replaceChildren(...Array.from({length: total + 1}, (_, n) => new Option(n + "대", n)));
+    }
+    const setHand = n => {
+      hand.value = String(n);
+      pin.value = String(total - n);
+      handCounts.set(service, n);
+    };
+    setHand(handCounts.get(service) ?? total);
+    hand.onchange = () => { setHand(Number(hand.value)); update(); };
+    pin.onchange = () => { setHand(total - Number(pin.value)); update(); };
+  }
+
   let displayed;
   function showService(info) {
     if (displayed === info) return;
@@ -327,6 +430,7 @@
     byId("estimate-tags").replaceChildren(...(info.tags || []).map(tag => item("span", tag)));
     const kit = byId("estimate-kit");
     const equipment = info.equipment || [];
+    showIncludedMics(info, equipment);
     kit.hidden = !equipment.length;
     kit.querySelector("dl").replaceChildren(...equipment.map(entry => {
       const [label, value, stock, count] = Array.isArray(entry) ? entry : [entry, "포함"];
@@ -492,14 +596,24 @@
     byId("estimate-labor-basis").textContent = "1일 " + config.labor.hoursPerDay + "시간 기준으로 해당 시간의 인건비에만 할증이 적용됩니다.";
     byId("estimate-travel").hidden = Boolean(s.onRequest);
     const activeTrip = trip?.address === address.value.trim() ? trip : null;
+    const survey = !s.skipOptions && !s.onRequest && controls.some(control => control.guideToTravel && control.count());
+    const guide = byId("survey-guide");
+    guide.hidden = !survey;
+    guide.textContent = !survey ? "" : activeTrip
+      ? "사전 현장 답사 신청 · 아래 출장비가 견적에 반영되었습니다."
+      : "사전 현장 답사 신청 · 행사장 주소를 검색한 뒤 이동거리를 계산해 주세요. 별도 답사비 없이 출장비만 적용됩니다.";
     byId("trip-print").textContent = s.onRequest ? "" : tripText(address.value.trim(), activeTrip);
-    byId("venue-policy").textContent = s.outdoorPricing
-      ? "야외 할증은 기본 패키지 금액에만 적용합니다. 특수 야외는 최소 30%로 계산합니다."
-      : "이 서비스는 야외 할증을 자동으로 더하지 않습니다. 현장 조건에 따른 추가 비용은 상담 시 확인합니다.";
-    for (const { venue, badge, original } of venues) {
-      badge.textContent = venue.rate && !s.outdoorPricing ? "별도 확인" : original;
-    }
+    const venue = selectedVenue();
+    const available = powerSelect.value === "available";
+    byId("power-source-field").hidden = !available;
+    const power = config.power[available && powerSource.value ? powerSource.value : powerSelect.value];
+    const venuePolicy = byId("venue-policy");
+    venuePolicy.textContent = venueSelect.value === "outdoor" ? "야외 할증은 기본 서비스 요금에만 적용됩니다. 추가 옵션과 출장비는 제외됩니다." : "";
+    byId("power-policy").textContent = power.detail || "필요한 전력과 연결 조건은 상담 시 확인합니다.";
     controls.forEach(control => control.sync?.());
+    // 패키지 변경으로 한쪽 수량이 줄어들면 다른 쪽의 한도와 합계도 갱신합니다.
+    controls.filter(control => control.sharedStock).forEach(control => control.sync());
+    showOptionRows();
     const byConsultation = Boolean(s.onRequest);
     showStep(step);
     byId("estimate-disclaimer").hidden = byConsultation;
@@ -516,17 +630,24 @@
       byId("estimate-result").replaceChildren(title, status, explanation);
       return [s.name, s.onRequest, "현장 답사 및 상담을 요청합니다."].join("\n");
     }
-    const power = powerChoices.find(entry => entry.radio.checked)?.power;
-    const venue = venues.find(entry => entry.radio.checked)?.venue;
     const result = calc.calculate(config, s,
-      controls.map(control => ({ ...control, count: control.count() })),
+      controls.filter(control => !control.guideToTravel).map(control => ({ ...control, count: control.count() })),
       venue,
-      shifts.map(({ shift, box, hours, minutes }) => ({
-        shift, checked: box.checked, hours: Number(hours.value), minutes: Number(minutes.value),
+      shifts.map(({ shift, hours, minutes }, i) => ({
+        shift, checked: shiftSelect.value === "all" || shiftSelect.value === String(i),
+        hours: Number(hours.value), minutes: Number(minutes.value),
         valid: hours.validity.valid && minutes.validity.valid
       })), power);
     renderShifts(result.work);
-    const conditions = [venue?.badge && venue.name, power?.name].filter(Boolean).join(" · ");
+    const surcharge = result.items.find(item => item.rate && item.name === venue?.name);
+    if (venue) {
+      const amount = surcharge ? "할증액 +" + won(surcharge.amount) + (surcharge.minimum ? " 이상" : "") + " (부가세 별도)" : "";
+      const fee = surcharge ? "기본요금 " + won(s.price) + " × " + surcharge.rate + "%" : venueFee(venue) + (venue.actualCost ? " 별도 정산" : "");
+      venuePolicy.textContent = [venue.detail || venue.name, fee, amount].filter(Boolean).join(" · ");
+    }
+    const venueNote = !venue ? "현장 조건 미선택" : venue.badge ? venue.name + " · " + venue.badge : "";
+    const micNote = micPanel.hidden ? "" : "기본 무선 마이크 · 핸드 " + hand.value + "대 / 핀 " + pin.value + "대";
+    const conditions = [micNote, survey && "사전 현장 답사 신청 · 출장비 기준", [venueNote, power?.name].filter(Boolean).join(" · ")].filter(Boolean).join("\n");
     quote = { items: result.items, pending: result.pending, conditions };
     const { lines, note, total, text } = formatQuote(quote, address.value.trim(), activeTrip);
     mobile.textContent = "예상 합계　" + won(total) + "부터　↓";
@@ -553,15 +674,20 @@
     address.value = "";
     clearTrip();
     byId("trip-manual").open = false;
+    handCounts.clear();
+    displayed = null;
     select.selectedIndex = 0;
-    venues[0].radio.checked = true;
-    if (powerChoices.length) powerChoices[0].radio.checked = true;
-    shifts.forEach(({box, hours, minutes}) => {
-      box.checked = false;
+    resetVenueDetails();
+    venueSelect.selectedIndex = shiftSelect.selectedIndex = 0;
+    powerSelect.value = "unknown";
+    powerSource.value = "";
+    shifts.forEach(({hours, minutes}) => {
       hours.value = "";
       minutes.value = "";
     });
     controls.forEach(item => item.reset());
+    categoryMenu.value = "";
+    showCategory();
     step = 0;
     update();
     showStep(0, true);

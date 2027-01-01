@@ -77,7 +77,6 @@ window.estimateConfig = {
     },
 
     essential: {
-      outdoorPricing: true,
       group: "event",
       name: "에센셜 패키지", english: "Essential Package",
       price: 800000,
@@ -102,7 +101,6 @@ window.estimateConfig = {
       tags: ["강연", "세미나", "소규모 기념식", "미사", "토크쇼",  "스몰웨딩", "소규모 야외행사"],
     },
     performance: {
-      outdoorPricing: true,
       group: "event",
       name: "퍼포먼스 패키지", english: "Performance Package",
       price: 1000000,
@@ -132,7 +130,6 @@ window.estimateConfig = {
       note: "출연 인원, 무선 마이크 수량, 리허설 횟수 및 음향 큐 구성에 따라 추가 비용이 발생할 수 있습니다.",
     },
     signature: {
-      outdoorPricing: true,
       group: "event",
       name: "시그니처 패키지", english: "Signature Package",
       price: 1800000,
@@ -228,20 +225,24 @@ window.estimateConfig = {
     },
   },
 
-  // 첫 항목은 기본값입니다. consult는 별도 상담 항목과 같은 이름을 사용합니다.
-  power: [
-    { name: "전원 사용 여부 미확인", detail: "행사장에 확인이 필요합니다." },
-    { name: "배전반 사용 가능", detail: "배전반에서 전원을 공급받을 수 있습니다." },
-    { name: "벽면 콘센트 사용 가능", detail: "벽면 콘센트만 사용할 수 있습니다." },
-    { name: "배전반과 벽면 콘센트 모두 사용 가능" },
-    { name: "현장 전원 사용 불가", detail: "발전기 필요 여부와 비용을 별도로 상담합니다.", consult: "발전기" },
-  ],
-  // 야외 할증은 outdoorPricing이 true인 패키지의 기본요금에만 적용합니다.
+  // consult는 별도 상담 항목과 같은 이름을 사용합니다.
+  power: {
+    unknown: { name: "전원 사용 여부 미확인", detail: "행사장에 전원 사용 가능 여부를 확인해 주세요." },
+    unavailable: { name: "현장 전원 사용 불가", detail: "발전기 필요 여부와 비용을 별도로 상담합니다.", consult: "발전기" },
+    available: { name: "전원 사용 가능 (종류 미선택)", detail: "행사장에서 사용할 수 있는 전원 종류를 선택해 주세요." },
+    panel: { name: "배전반 사용 가능" },
+    outlet: { name: "벽전기(벽면 콘센트) 사용 가능" },
+    both: { name: "배전반과 벽전기 모두 사용 가능" },
+  },
+  indoor: {
+    ground: { name: "1층 직접 반입", badge: "추가 비용 없음" },
+    lift: { name: "엘리베이터 있음", badge: "추가 비용 없음" },
+    stairs: { name: "엘리베이터 없음", actualCost: "사다리차 실비" },
+  },
+  // 야외 할증은 기본요금에만 적용하며 추가 옵션과 출장비는 제외합니다.
   outdoor: [
-    { name: "실내 · 엘리베이터 있음", rate: 0, detail: "엘리베이터 이용 또는 1층 직접 반입", badge: "추가 비용 없음" },
-    { name: "실내 1층 이상· 엘리베이터 없음", rate: 0, detail: "층간 장비 운반이 필요한 경우 별도 정산", actualCost: "사다리차 실비" },
+    { name: "일반 야외 공연", rate: 20, detail: "운동장, 광장, 공원" },
     { name: "반야외 공연", rate: 10, detail: "지붕이 있는 야외무대" },
-    { name: "일반 야외 공연", rate: 20, detail: "운동장· 광장· 공원" },
     { name: "특수 야외 공연", rate: 30, minimum: true, detail: "해변· 산간· 비포장 환경" },
   ],
   // 왕복 실거리에서 무료 구간을 뺀 후 미터 단위로 비례 계산합니다.
@@ -258,24 +259,26 @@ window.estimateConfig = {
 
   // 옵션을 추가할 때 아래 형식 중 하나를 복사해 options 안에 한 줄씩 넣으세요.
   // 가격은 부가세 제외 원 단위 숫자로 적고, 각 줄 끝에 쉼표를 붙입니다.
-  // { name: "추가 장비", price: 30000, unit: "대" },  // 수량 선택
+  // category는 2단계 분류명입니다. 생략하면 기타 옵션으로 표시됩니다.
+  // { category: "기타 장비", name: "추가 장비", price: 30000, unit: "대" },  // 수량 선택
   // 체크박스 이름 아래에 설명을 표시하려면 description을 추가하세요. 생략해도 됩니다.
   // { name: "추가 작업", description: "작업 설명", price: 50000 },
   // { name: "맞춤 구성" },                          // 별도 상담 (합계 제외)
+  // types로 나눈 옵션은 기본 제공분을 포함해 같은 브랜드의 max를 공유합니다.
   options: [
-    { name: "젠하이저 무선 핸드 / 핀마이크", price: 40000, unit: "채널", stock: "sennheiser", max: 8 },
-    { name: "와츠(WATTS) 무선 핸드 / 핀마이크", price: 35000, unit: "채널", stock: "wattspro", max: 4 },
+    { category: "무선 마이크", name: "젠하이저 무선", types: ["핸드마이크", "핀마이크"], price: 40000, unit: "채널", stock: "sennheiser", max: 8 },
+    { category: "무선 마이크", name: "와츠 무선", types: ["핸드마이크", "핀마이크"], price: 35000, unit: "채널", stock: "wattspro", max: 4 },
     // 별도 상담 장비는 기본 구성의 항목명으로 수량을 집계합니다.
-    { name: "메인 스피커", unit: "대", consult: true },
-    { name: "서브우퍼", unit: "대", consult: true },
-    { name: "모니터 스피커", price: 50000, unit: "대", stock: "monitor", max: 6 },
-    { name: "유선 인이어 모니터 앰프 (3.5mm 이어폰 개인 지참)", price: 7000, unit: "대", stock: "iem", max: 8 },
-    { name: "다이나믹 유선 마이크", price: 10000, unit: "대", stock: "dynamic", max: 6 },
-    { name: "컨덴서 유선 마이크", price: 12000, unit: "대", stock: "dynamic", max: 5 },
-    { name: "마이크 스탠드", price: 3000, unit: "대", stock: "stand", max: 12 },
-    { name: "시간 연장", price: 50000, unit: "시간", stock: "overtime", max: 4 },
-    { name: "가정용 노래방 시스템", description: "TJ TKR-360CK + d'com MAX3 2채널 무선 마이크", price: 150000 },
-    { name: "사전 현장 답사", price: 50000 },
+    { category: "스피커· 우퍼", name: "메인 스피커", unit: "대", consult: true },
+    { category: "스피커· 우퍼", name: "서브우퍼", unit: "대", consult: true },
+    { category: "모니터· 인이어", name: "모니터 스피커", price: 50000, unit: "대", stock: "monitor", max: 6 },
+    { category: "모니터· 인이어", name: "유선 인이어 모니터 앰프 (3.5mm 이어폰 개인 지참)", price: 7000, unit: "대", stock: "iem", max: 8 },
+    { category: "유선 마이크", name: "다이나믹 유선 마이크", price: 10000, unit: "대", stock: "dynamic", max: 6 },
+    { category: "유선 마이크", name: "컨덴서 유선 마이크", price: 12000, unit: "대", stock: "dynamic", max: 5 },
+    { category: "시간 연장· 현장 답사", name: "시간 연장", price: 50000, unit: "시간", stock: "overtime", max: 4 },
+		{ category: "스탠드 · 기타 장비", name: "마이크 스탠드", price: 3000, unit: "대", stock: "stand", max: 12 },
+    { category: "스탠드 · 기타 장비", name: "가정용 노래방 시스템", description: "TJ TKR-360CK + d'com MAX3 2채널 무선 마이크", price: 150000, applyOnSelect: true },
+    { category: "시간 연장· 현장 답사", name: "사전 현장 답사", guideToTravel: true },
     { name: "전날 설치· 익일 철수" },
     { name: "장비 대여 연장" },
     { name: "추가 차량 운행" },

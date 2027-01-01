@@ -6,10 +6,12 @@
     <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
     <meta name="referrer" content="no-referrer">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
-    <title>설치용 음향 제품 | 클레멘사운드</title>
+    <title>음향 설비 설치 견적 | 클레멘사운드</title>
     <link rel="icon" href="assets/logo_bg_icons/favicon_BK_512.webp">
     <link rel="stylesheet" href="product.css">
     <script src="product-data.js" defer></script>
+    <script src="product-rates.js" defer></script>
+    <script src="product-filter.js" defer></script>
     <script src="product.js" defer></script>
   </head>
   <body>
@@ -25,9 +27,9 @@
     </header>
     <section class="hero">
       <div class="wrap">
-        <div class="eyebrow">K2WAVE · Product Catalog</div>
-        <h1 id="title">설치용 음향 제품</h1>
-        <p>제품 사진을 눌러 상세 사양을 확인하고 상담할 제품을 담아보세요.</p>
+        <div class="eyebrow">Installation Estimate</div>
+        <h1 id="title">음향 설비 설치 견적</h1>
+        <p>제품과 수량을 선택하면 공급가액과 부가세를 포함한 예상 제품 금액을 확인할 수 있습니다.</p>
       </div>
     </section>
     <div class="tabs">
@@ -36,6 +38,7 @@
     </div>
     <main class="wrap">
       <section role="tabpanel" id="panel">
+        <div id="series" role="group" aria-label="스피커 시리즈" hidden></div>
         <div class="bar">
           <h2 id="heading" aria-live="polite">
           </h2>
@@ -54,7 +57,7 @@
         <div class="grid" id="cards">
         </div>
       </section>
-      <footer>자료 출처　2026 케이투웨이브 카탈로그 · 쪽수는 PDF 기준입니다.<br>제품 공급 여부와 판매가, 설치비는 현장 조건을 확인한 뒤 안내합니다. 선택 목록은 창을 닫거나 새로고침하면 초기화됩니다.</footer>
+      <footer>자료 출처　2026 케이투웨이브 카탈로그<br>설치·배선·운송 비용은 현장 확인 후 별도로 안내합니다. 선택 목록은 창을 닫거나 새로고침하면 초기화됩니다.</footer>
     </main>
     <dialog id="detail" aria-labelledby="model">
       <div class="top">
@@ -71,20 +74,36 @@
         </button>
       </div>
     </dialog>
+    <dialog id="picker" aria-labelledby="pickTitle">
+      <div class="top"><h2 id="pickTitle">수량 선택</h2><button class="close" aria-label="수량 선택 닫기">×</button></div>
+      <form id="pickForm" class="content">
+        <div id="pickProduct" class="flex"></div>
+        <div class="bar"><label for="pickQty">수량</label>
+          <div class="qty">
+            <button type="button" id="less" aria-label="선택 수량 감소">−</button>
+            <input id="pickQty" type="number" inputmode="numeric" min="1" max="9999" step="1" required>
+            <button type="button" id="more" aria-label="선택 수량 증가">＋</button>
+          </div>
+        </div>
+        <div class="bar"><span>공급가액</span><strong id="pickAmount" aria-live="polite"></strong></div>
+        <button id="confirmQty" class="btn primary" type="submit">견적에 담기</button>
+      </form>
+    </dialog>
     <dialog id="list" aria-labelledby="listTitle">
       <div class="top">
-        <h2 id="listTitle">선택 목록</h2>
+        <h2 id="listTitle">설치 견적 · 선택 목록</h2>
         <button class="close" aria-label="목록 닫기">×</button>
       </div>
       <div class="content">
         <div id="rows">
         </div>
+        <div id="summary" aria-live="polite"></div>
         <label class="note">설치 메모<textarea id="memo" rows="3" placeholder="설치 위치, 케이블 길이, 필요한 색상 등"></textarea>
         </label>
         <p class="muted">창을 닫거나 새로고침하기 전에 목록을 복사하거나 인쇄해 주세요.</p>
       </div>
       <div class="actions flex">
-        <button class="btn" id="copy">목록 복사</button>
+        <button class="btn" id="copy">견적 복사</button>
         <button class="btn primary" id="print">인쇄 / PDF 저장</button>
       </div>
     </dialog>

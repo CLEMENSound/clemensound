@@ -10,16 +10,22 @@
       : service);
   }
 
-  function quantity(service, option, requested) {
+  function optionChoices(options) {
+    return options.flatMap(option => option.types
+      ? option.types.map(type => ({ ...option, name: option.name + " " + type, sharedStock: option.stock }))
+      : [option]);
+  }
+
+  function quantity(service, option, requested, otherCount = 0) {
     const { stock, max } = option;
     const base = (service.equipment || []).reduce((n, entry) => {
       if (!Array.isArray(entry) || !Number.isInteger(entry[3])) return n;
       const match = option.consult ? entry[0] === option.name : stock && entry[2] === stock;
       return match ? n + entry[3] : n;
     }, 0);
-    const available = stock ? Math.max(0, max - base) : Infinity;
+    const available = stock ? Math.max(0, max - base - otherCount) : Infinity;
     const count = Math.min(available, Math.max(0, Math.trunc(requested)));
-    return { base, available, count, total: base + count };
+    return { base, available, count, total: base + otherCount + count };
   }
 
   function travel(policy, meters, outbound = null) {
@@ -42,10 +48,13 @@
     const items = [{ name: service.name, amount: service.price }];
     const pending = [];
     let daily = dailyCost(config.labor, service.crew);
+    const allocated = new Map();
     for (const option of selections) {
       // 2단계를 생략해도 4단계의 별도 상담 항목은 유지합니다.
       if (service.skipOptions && (option.price || option.consult)) continue;
-      const { count } = quantity(service, option, option.count);
+      const used = allocated.get(option.sharedStock) || 0;
+      const { count } = quantity(service, option, option.count, used);
+      if (option.sharedStock) allocated.set(option.sharedStock, used + count);
       if (!count) continue;
       if (!option.price) {
         pending.push(option.consult ? option.name + " 추가 " + count + option.unit + " (별도 상담)" : option.name);
@@ -58,7 +67,6 @@
     if (power?.consult && !pending.includes(power.consult)) pending.push(power.consult);
     if (venue) {
       if (venue.actualCost) pending.push(venue.name + " (" + venue.actualCost + " 별도 정산)");
-      else if (venue.rate && !service.outdoorPricing) pending.push(venue.name + " (별도 확인)");
       else if (venue.rate) items.push({
         name: venue.name, rate: venue.rate, minimum: venue.minimum,
         amount: Math.round(service.price * venue.rate / 100)
@@ -82,5 +90,5 @@
     const vat = Math.round(subtotal / 10);
     return { subtotal, vat, total: subtotal + vat };
   }
-  window.estimateCalculator = { serviceChoices, quantity, travel, calculate, totals };
+  window.estimateCalculator = { serviceChoices, optionChoices, quantity, travel, calculate, totals };
 })();
