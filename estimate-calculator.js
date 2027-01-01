@@ -20,10 +20,12 @@
     const { stock, max } = option;
     const base = (service.equipment || []).reduce((n, entry) => {
       if (!Array.isArray(entry) || !Number.isInteger(entry[3])) return n;
-      const match = option.consult ? entry[0] === option.name : stock && entry[2] === stock;
+      const match = stock === "main"
+        ? ["prxone", "prx915"].includes(entry[2])
+        : stock && entry[2] === stock;
       return match ? n + entry[3] : n;
     }, 0);
-    const available = stock ? Math.max(0, max - base - otherCount) : Infinity;
+    const available = stock ? Math.max(0, (max ?? 0) - base - otherCount) : Infinity;
     const count = Math.min(available, Math.max(0, Math.trunc(requested)));
     return { base, available, count, total: base + otherCount + count };
   }

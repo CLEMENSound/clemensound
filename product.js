@@ -2,8 +2,8 @@
 (() => {
 if (location.protocol === 'file:' && location.hash === '#price-editor') {
   const script = document.createElement('script');
-  script.src = '[local]product-local.js';
-  script.onerror = () => alert('관리용 [local]product-local.js 파일을 찾을 수 없습니다.');
+  script.src = 'local/product-local.js';
+  script.onerror = () => alert('관리용 local/product-local.js 파일을 찾을 수 없습니다.');
   document.head.append(script);
   return;
 }
@@ -192,7 +192,7 @@ if (!preview) {
     try {
       if (!localStorage.getItem(installationPrices.key) && localStorage.getItem(installationPrices.baseKey + '.private')) {
         const migration = document.createElement('script');
-        migration.src = '[local]product-local.js';
+        migration.src = 'local/product-local.js';
         migration.onload = syncPrices;
         document.head.append(migration);
       }

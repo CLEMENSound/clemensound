@@ -1645,6 +1645,12 @@ h2 {
   font-weight: 400;
 }
 
+.record-work .record-package {
+  display: inline;
+  white-space: nowrap;
+  color: var(--gold);
+}
+
 .record-item .record-work {
   color: var(--white-soft);
   font-size: 17px;

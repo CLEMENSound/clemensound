@@ -10,7 +10,7 @@
 // 장비를 추가하려면 equipment 안에 ["무선 마이크", "2대"], 형식으로 한 줄씩 적으세요.
 // 보유 수량을 제한하는 장비는 [항목, 모델명, 재고 코드, 기본 대수]로 입력합니다.
 // 예시 ["유선 인이어 모니터", "", "iem", 2],  기본 대수는 표시와 추가 한도에 함께 반영됩니다.
-// options의 stock은 재고 코드, max는 기본 제공분을 포함한 최대 보유 대수입니다.
+// 장비별 최대 수량은 equipment-data.js에서 관리합니다. 시간 연장은 여기서 max를 수정하세요.
 // 영문 서비스 코드와 requestType(문의 양식 분류)은 유지하세요.
 window.estimateConfig = {
   groups: {
@@ -30,14 +30,14 @@ window.estimateConfig = {
 
     support: {
       group: "event",
-      name: "음향· RF 보조",
+      name: " RF· 음향 보조",
       english: "RF & Sound Assistant",
       crew: { assistant: 1 },
-      crewLabel: "음향· RF 보조 엔지니어",
+      crewLabel: "RF· 음향 보조 엔지니어",
       priceFromCrew: true,
       requestType: "현장 오퍼레이팅",
       photos: [
-        { photo: "../estimate/Sound RF Assistant.webp", alt: "음향· RF 보조" },
+        { photo: "../estimate/Sound RF Assistant.webp", alt: "RF· 음향 보조" },
 			],
       description: "메인 엔지니어와 협업해 무선 마이크 관리와 무대 음향 설치· 운영· 철수를 함께 지원합니다.",
       heading: "서비스 구성",
@@ -92,7 +92,7 @@ window.estimateConfig = {
       heading: "기본 구성",
       equipment: [
         ["현장 운영", "전문 음향 엔지니어"],
-        ["디지털 믹서", "behringer XR18"],
+        ["디지털 믹서", "behringer XR18", "xr18", 1],
         ["메인 스피커", "JBL EON712", "monitor", 2],
         ["무선 마이크", "WATTS MV4D", "wattspro", 2],
         ["음향 재생", "배경음악 및 영상 음향"],
@@ -118,7 +118,8 @@ window.estimateConfig = {
       heading: "기본 구성",
       equipment: [
         ["현장 운영", "전문 음향 엔지니어 + RF 엔지니어"],
-        ["디지털 믹서 + 스테이지 박스", "behringer WING Compact + SD16"],
+        ["디지털 믹서", "behringer WING Compact", "wing", 1],
+        ["스테이지 박스", "behringer SD16", "sd16", 1],
         ["메인 스피커+우퍼", "JBL PRXONE", "prxone", 2],
         [" 무선 마이크", "SENNHEISER EW100 G3", "sennheiser", 4],
         ["모니터 스피커", "JBL EON712", "monitor", 2],
@@ -150,7 +151,8 @@ window.estimateConfig = {
       heading: "서비스 구성",
       equipment: [
         ["현장 운영", "전문 음향 엔지니어 + RF 엔지니어 + 보조 엔지니어"],
-        ["디지털 믹서 + 스테이지 박스", "behringer WING Compact + SD16"],
+        ["디지털 믹서", "behringer WING Compact", "wing", 1],
+        ["스테이지 박스", "behringer SD16", "sd16", 1],
         ["메인 스피커", "JBL PRX915", "prx915", 2],
         ["서브 우퍼", "JBL PRX918XLF", "subwoofer", 2],
         ["모니터 스피커", "JBL EON712", "monitor", 2],
@@ -187,8 +189,8 @@ window.estimateConfig = {
     training: {
       skipOptions: true,
       group: "technical",
-      name: "음향 및 장비 운용 교육", english: "Sound Training",
-      price: 700000,
+      name: "음향 기초 이론 및 장비 운용 교육", english: "Sound Training",
+      price: 500000,
       crew: { main: 1, rf: 0, assistant: 0 },
       requestType: "교육 및 세미나",
       photos: [
@@ -206,7 +208,7 @@ window.estimateConfig = {
     },
     installation: {
       group: "technical",
-      name: "음향 시스템 설치 및 교체", english: "Sound Installation",
+      name: "음향 시스템 판매 및 시공", english: "Sound Installation",
       onRequest: "맞춤 견적",
       requestType: "음향 시스템 설치",
       photos: [
@@ -217,7 +219,7 @@ window.estimateConfig = {
       equipment: [
         ["현장 답사", "기존 시스템 분석"],
         ["시스템 설계", "음향 장비 선정 및 논의"],
-        ["기존 장비", "사용 가능한 장비 활용 및 필요 장비 교체"],
+        ["기존 장비", "사용 가능한 장비 활용 및 필요 장비 견적 제시, 교체"],
         ["설치 및 시공", "음향 장비 설치 및 배선"],
         ["시스템 세팅", "튜닝, 최종 점검 및 장비 사용 교육 포함"],
       ],
@@ -266,18 +268,18 @@ window.estimateConfig = {
   // { name: "맞춤 구성" },                          // 별도 상담 (합계 제외)
   // types로 나눈 옵션은 기본 제공분을 포함해 같은 브랜드의 max를 공유합니다.
   options: [
-    { category: "무선 마이크", name: "젠하이저 무선", types: ["핸드마이크", "핀마이크"], price: 40000, unit: "채널", stock: "sennheiser", max: 8 },
-    { category: "무선 마이크", name: "와츠 무선", types: ["핸드마이크", "핀마이크"], price: 35000, unit: "채널", stock: "wattspro", max: 4 },
+    { category: "무선 마이크", name: "젠하이저 무선", types: ["핸드마이크", "핀마이크"], price: 40000, unit: "채널", stock: "sennheiser" },
+    { category: "무선 마이크", name: "와츠 무선", types: ["핸드마이크", "핀마이크"], price: 35000, unit: "채널", stock: "wattspro" },
     // 별도 상담 장비는 기본 구성의 항목명으로 수량을 집계합니다.
-    { category: "스피커· 우퍼", name: "메인 스피커", unit: "대", consult: true },
-    { category: "스피커· 우퍼", name: "서브우퍼", unit: "대", consult: true },
-    { category: "모니터· 인이어", name: "모니터 스피커", price: 50000, unit: "대", stock: "monitor", max: 6 },
-    { category: "모니터· 인이어", name: "유선 인이어 모니터 앰프 (3.5mm 이어폰 개인 지참)", price: 7000, unit: "대", stock: "iem", max: 8 },
-    { category: "유선 마이크", name: "다이나믹 유선 마이크", price: 10000, unit: "대", stock: "dynamic", max: 6 },
-    { category: "유선 마이크", name: "컨덴서 유선 마이크", price: 12000, unit: "대", stock: "dynamic", max: 5 },
+    { category: "스피커· 우퍼", name: "메인 스피커", stock: "main", unit: "대", consult: true },
+    { category: "스피커· 우퍼", name: "서브우퍼", stock: "subwoofer", unit: "대", consult: true },
+    { category: "모니터· 인이어", name: "모니터 스피커", price: 50000, unit: "대", stock: "monitor" },
+    { category: "모니터· 인이어", name: "유선 인이어 모니터 앰프 (3.5mm 이어폰 개인 지참)", price: 7000, unit: "대", stock: "iem" },
+    { category: "유선 마이크", name: "다이나믹 유선 마이크", price: 10000, unit: "대", stock: "dynamic" },
+    { category: "유선 마이크", name: "컨덴서 유선 마이크", price: 12000, unit: "대", stock: "condenser" },
     { category: "시간 연장· 현장 답사", name: "시간 연장", price: 50000, unit: "시간", stock: "overtime", max: 4 },
-		{ category: "스탠드 · 기타 장비", name: "마이크 스탠드", price: 3000, unit: "대", stock: "stand", max: 12 },
-    { category: "스탠드 · 기타 장비", name: "가정용 노래방 시스템", description: "TJ TKR-360CK + d'com MAX3 2채널 무선 마이크", price: 150000, applyOnSelect: true },
+		{ category: "스탠드 · 기타 장비", name: "마이크 스탠드", price: 3000, unit: "대", stock: "stand" },
+    { category: "스탠드 · 기타 장비", name: "가정용 노래방 시스템", karaoke: true, description: "TJ TKR-360CK + d'com MAX3 2채널 무선 마이크", price: 150000, applyOnSelect: true },
     { category: "시간 연장· 현장 답사", name: "사전 현장 답사", guideToTravel: true },
     { name: "전날 설치· 익일 철수" },
     { name: "장비 대여 연장" },
@@ -293,3 +295,27 @@ window.estimateConfig = {
 
   ],
 };
+
+// 기본 제공 수량과 추가 수량은 동일한 재고에서 차감합니다.
+(() => {
+  // 문의 페이지는 출장비 설정만 사용하므로 장비 목록을 불러오지 않습니다.
+  const stock = window.equipmentStock;
+  if (!stock) return;
+  const config = window.estimateConfig;
+  for (const option of config.options) {
+    if (!option.stock || option.stock === "overtime") continue;
+    option.max = stock[option.stock] ?? 0;
+  }
+  // 반주기 1대와 무선 마이크 2대가 있어야 한 세트를 제공할 수 있습니다.
+  if (!(stock.karaoke >= 1 && stock.karaokeMic >= 2)) {
+    config.options = config.options.filter(option => !option.karaoke);
+  }
+  for (const service of Object.values(config.services)) {
+    const missing = (service.equipment || []).filter(entry => {
+      if (!Array.isArray(entry) || !entry[2]) return false;
+      const code = entry[2];
+      return entry[3] > (stock[code] ?? 0);
+    });
+    if (missing.length) service.stockNotice = missing.map(entry => entry[1]).join(", ") + " 기본 수량 부족";
+  }
+})();

@@ -87,6 +87,10 @@
   }
 
   if (!config?.services || !Array.isArray(config.options)) return;
+  if (!window.equipmentStock) {
+    panel.textContent = "장비 보유 수량을 불러올 수 없습니다. 새로고침 후 다시 시도해 주세요.";
+    return;
+  }
   const services = calc.serviceChoices(config);
   if (!services.length || services.some(s => !s.onRequest && !(s.price > 0))) return;
   const mobile = document.createElement("a");
@@ -100,7 +104,10 @@
     const list = document.createElement("optgroup");
     list.label = group.name;
     services.forEach((s, i) => {
-      if (s.group === key) list.append(new Option(s.name + " · " + priceLabel(s), i));
+      if (s.group !== key) return;
+      const option = new Option(s.name + " · " + (s.stockNotice || priceLabel(s)), i);
+      option.disabled = Boolean(s.stockNotice);
+      list.append(option);
     });
     select.append(list);
   }
@@ -224,7 +231,7 @@
         plus.disabled = qty >= available;
         if (stock || consult) {
           const countUnit = unit === "채널" ? "대" : unit;
-          const prefix = stock ? `최대 ${max}${countUnit} · ` : "";
+          const prefix = Number.isInteger(max) ? `최대 ${max}${countUnit} · ` : "";
           if (sharedStock) {
             const remaining = max - total;
             const status = remaining > 0 ? "추가 가능 " + remaining + "대" : "추가 불가";
@@ -676,7 +683,7 @@
     byId("trip-manual").open = false;
     handCounts.clear();
     displayed = null;
-    select.selectedIndex = 0;
+    select.selectedIndex = Array.from(select.options).findIndex(option => !option.disabled);
     resetVenueDetails();
     venueSelect.selectedIndex = shiftSelect.selectedIndex = 0;
     powerSelect.value = "unknown";
