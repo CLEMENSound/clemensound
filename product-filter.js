@@ -1,12 +1,14 @@
 'use strict';
 function setupProductFilters(draw) {
   const $ = id => document.getElementById(id);
-  const categories = ['전체', '스피커', '라인어레이', '앰프', '프로세서', '마이크', '브라켓', '케이블', '커넥터'];
+  const categories = ['전체', '라인어레이', '스피커', '앰프', '프로세서', '전원분배기', '마이크', '브라켓', '케이블', '커넥터']
+    .filter(name => name === '전체' || catalogProducts.some(item => item.c === name));
   const prefix = item => item.m.split('-')[0].trim().toUpperCase();
   const clean = value => value.toLowerCase().replace(/[\s-]/g, '');
   const series = $('series');
   let category = '전체', selected = '';
-  const group = () => catalogProducts.filter(item =>
+  const ordered = [...catalogProducts].sort((a, b) => categories.indexOf(a.c) - categories.indexOf(b.c));
+  const group = () => ordered.filter(item =>
     (category === '전체' || category === item.c) && (!selected || prefix(item) === selected));
 
   function refresh() {

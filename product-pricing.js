@@ -1,7 +1,8 @@
 'use strict';
 // 견적에서 읽는 값은 부가세 별도 판매가입니다.
 const installationPrices = (() => {
-  const key = 'clemensound.installation.sales:' + new URL('product.html', location.href).pathname;
+  const baseKey = 'clemensound.installation.sales:' + new URL('product.html', location.href).pathname;
+  const key = baseKey + '.v3';
   function load() {
     if (location.protocol === 'file:') {
       try {
@@ -11,5 +12,5 @@ const installationPrices = (() => {
     }
     return typeof productRatesAreFinal !== 'undefined' && productRatesAreFinal ? productRates : {};
   }
-  return {key, load};
+  return {baseKey, key, load};
 })();

@@ -2,8 +2,8 @@
 (() => {
 if (location.protocol === 'file:' && location.hash === '#price-editor') {
   const script = document.createElement('script');
-  script.src = 'product-local.js';
-  script.onerror = () => alert('관리용 product-local.js 파일을 찾을 수 없습니다.');
+  script.src = '[local]product-local.js';
+  script.onerror = () => alert('관리용 [local]product-local.js 파일을 찾을 수 없습니다.');
   document.head.append(script);
   return;
 }
@@ -43,7 +43,7 @@ if (preview) {
 const won = n => n == null ? '별도 상담' : n.toLocaleString('ko-KR') + '원';
 function price(id) {
   const value = rates[data[id].m];
-  return Number.isInteger(value) && value >= 0 && value <= 1200000000
+  return Number.isInteger(value) && value >= 0 && value <= 1199999999
     ? value
     : null;
 }
@@ -188,6 +188,16 @@ function syncPrices() {
   $('copy').textContent = '견적 복사';
 }
 if (!preview) {
+  if (location.protocol === 'file:') {
+    try {
+      if (!localStorage.getItem(installationPrices.key) && localStorage.getItem(installationPrices.baseKey + '.private')) {
+        const migration = document.createElement('script');
+        migration.src = '[local]product-local.js';
+        migration.onload = syncPrices;
+        document.head.append(migration);
+      }
+    } catch {}
+  }
   window.addEventListener('storage', event => {
     if (!event.key || event.key === installationPrices.key) syncPrices();
   });
