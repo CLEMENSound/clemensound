@@ -236,17 +236,6 @@ window.equipmentData = [
   // ── 주변장비 ──
   {
     category: "주변장비",
-    brand: "",
-    model: "마이크 스탠드",
-    usage: "마이크 고정",
-    specs: "",
-    quantity: 12,
-    unit: "대",
-    stock: "stand",
-    image: "",
-  },
-  {
-    category: "주변장비",
     brand: "Sennheiser",
     model: "ASA1",
     usage: "액티브 안테나 스플리터",
@@ -326,6 +315,41 @@ window.equipmentData = [
     quantity: 1,
     unit: "개",
     image: "behringer_GMX-300.webp",
+  },
+
+// ── 스탠드 ──  {
+{
+		category: "스탠드",
+    brand: "JBL",
+    model: "SPKSTDMA",
+    usage: "스피커 스탠드",
+    specs: "180cm, 블랙",
+    quantity: 2,
+    unit: "대",
+    stock: "stand",
+    image: "JBL_SPKSTDMA.webp",
+  },
+  {
+		category: "스탠드",
+    brand: "IMI",
+    model: "SSC-180",
+    usage: "스피커 스탠드",
+    specs: "180cm, 블랙",
+    quantity: 2,
+    unit: "대",
+    stock: "stand",
+    image: "IMI_SSC-180.webp",
+  },
+{
+		category: "스탠드",
+    brand: "ALI",
+    model: "마이크 스탠드",
+    usage: "마이크 고정",
+    specs: "180cm, 블랙, I + T형 겸용",
+    quantity: 12,
+    unit: "대",
+    stock: "stand",
+    image: "ALI_micstand.webp",
   },
 ];
 
